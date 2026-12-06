@@ -1,17 +1,48 @@
 \section{Nhận diện khuôn mặt bằng InsightFace và ArcFace}\label{sec:ch02-nhan-mat}
 
+Theo dõi chỉ cho biết “người số 3 vẫn là người số 3”, chưa cho biết người đó là ai. Mục này trình bày quy trình nhận diện khuôn mặt, cách đo độ giống nhau giữa hai khuôn mặt, cách đặt ngưỡng quyết định và cách kết luận từ nhiều khung hình.
+
 \subsection{Quy trình nhận diện}
 
-\placeholder{Chuyển từ bản draft (Giai đoạn 3).}
+Nhận diện khuôn mặt gồm bốn bước (\figref{fig:ch02-nhan-mat}): (1) phát hiện khuôn mặt trong phần trên của hộp người, đồng thời xác định 5 điểm mốc (hai mắt, mũi, hai khóe miệng) bằng bộ phát hiện kiểu RetinaFace \cite{deng-2020-retinaface}; (2) căn chỉnh khuôn mặt về dáng chuẩn dựa trên 5 điểm mốc để việc so sánh công bằng; (3) dùng mô hình ArcFace \cite{deng-2019-arcface} biến khuôn mặt đã căn chỉnh thành một vector đặc trưng (\textit{embedding}) 512 chiều; (4) so khớp vector này với kho vector của những người đã đăng ký. Thư viện InsightFace \cite{deepinsight-insightface-zoo} cung cấp cả bước phát hiện và bước trích đặc trưng dưới dạng các gói mô hình huấn luyện sẵn; gói \FaceModel\ mà hệ thống dùng gồm bộ phát hiện RetinaFace và mô hình ArcFace ResNet50 huấn luyện trên bộ ảnh WebFace600K.
+
+\begin{figure}[htbp]
+  \begin{tikzpicture}[font=\footnotesize, node distance=4mm]
+    \node[bk module, text width=2.2cm] (a) {(1) Phát hiện mặt và 5 điểm mốc};
+    \node[bk module, text width=2.2cm, right=of a] (b) {(2) Căn chỉnh về dáng chuẩn};
+    \node[bk module, text width=2.2cm, right=of b] (c) {(3) ArcFace: vector 512 chiều};
+    \node[bk module, text width=2.2cm, right=of c] (d) {(4) So khớp cosine với kho};
+    \node[bk ext, text width=2.2cm, above=6mm of a] (in) {Phần trên của hộp người};
+    \node[bk store, below=6mm of d] (kho) {Kho vector\\người quen};
+    \draw[bk flow] (in)--(a);
+    \draw[bk flow] (a)--(b);
+    \draw[bk flow] (b)--(c);
+    \draw[bk flow] (c)--(d);
+    \draw[bk flow dash] (kho)--(d);
+  \end{tikzpicture}
+  \caption{Quy trình nhận diện khuôn mặt}\label{fig:ch02-nhan-mat}
+\end{figure}
 
 \subsection{Vector đặc trưng và độ tương đồng cosine}
 
-\placeholder{Chuyển từ bản draft (Giai đoạn 3).}
+ArcFace được huấn luyện bằng hàm mất mát có biên góc cộng (\textit{additive angular margin}) sao cho ảnh của cùng một người cho các vector gần nhau, ảnh của những người khác nhau cho các vector xa nhau \cite{deng-2019-arcface}. Độ giống nhau giữa hai khuôn mặt được đo bằng độ tương đồng cosine giữa hai vector $\mathbf{a}$ và $\mathbf{b}$:
+\begin{equation}\label{eq:ch02-cosine}
+  \cos(\mathbf{a},\mathbf{b})=\frac{\mathbf{a}\cdot\mathbf{b}}{\lVert\mathbf{a}\rVert\,\lVert\mathbf{b}\rVert}
+\end{equation}
+Giá trị nằm trong khoảng từ $-1$ đến $1$, càng gần $1$ thì hai khuôn mặt càng giống nhau. Vì các vector đã được chuẩn hóa về độ dài $1$, phép đo rút gọn thành tích vô hướng $\mathbf{a}\cdot\mathbf{b}$.
+
+\begin{vidu}\label{vd:ch02-cosine}
+Để dễ hình dung, xét hai vector 2 chiều đã chuẩn hóa $\mathbf{a}=(1;0)$ và $\mathbf{b}=(\num{0.6};\num{0.8})$. Tích vô hướng là $1\cdot\num{0.6}+0\cdot\num{0.8}=\num{0.6}$, nên $\cos(\mathbf{a},\mathbf{b})=\num{0.6}$. Vector thật có 512 chiều nhưng cách tính hoàn toàn tương tự.
+\end{vidu}
 
 \subsection{Ngưỡng quyết định}
 
-\placeholder{Chuyển từ bản draft (Giai đoạn 3).}
+Vector của khuôn mặt cần nhận diện được so với toàn bộ kho người quen và người giống nhất được chọn. Chỉ khi độ tương đồng đạt ngưỡng thì mới kết luận là người đó, ngược lại là “không khớp ai”. Ngưỡng cao làm hệ thống chặt hơn: giảm nguy cơ nhận nhầm người lạ thành người quen nhưng dễ bỏ sót người quen thật. Hệ thống đặt ngưỡng cosine bằng \FaceThreshold\ (\chapref{ch:trien-khai}).
+
+\begin{nhanxet}
+Với hệ thống an ninh, nhận nhầm người lạ thành người quen là lỗi nguy hiểm hơn nên ngưỡng được đặt theo hướng chặt. Ngược lại, nhận nhầm người quen thành người lạ gây báo động giả; hai lỗi này đánh đổi nhau theo ngưỡng.
+\end{nhanxet}
 
 \subsection{Kết luận từ nhiều khung hình}
 
-\placeholder{Chuyển từ bản draft (Giai đoạn 3).}
+Kết quả của một khung hình có thể sai do mặt nghiêng, mờ hoặc bị che. Vì vậy hệ thống gom kết quả của nhiều khung hình theo từng ID (bỏ phiếu) rồi mới kết luận một trong ba trạng thái: người quen, người lạ hoặc chưa rõ. Để kết luận “người lạ”, hệ thống đòi hỏi nhiều bằng chứng hơn so với “người quen”, vì báo nhầm người nhà là người lạ sẽ gây báo động giả. Khi chưa thấy mặt, mặt quá nhỏ, hoặc mặt quá lệch (cúi, ngửa, quay ngang) mà không khớp ai, kết quả không đủ tin cậy để gọi là người lạ nên người đó được xếp vào “chưa rõ”.

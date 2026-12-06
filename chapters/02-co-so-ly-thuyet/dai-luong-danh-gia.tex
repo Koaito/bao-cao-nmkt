@@ -1,9 +1,21 @@
 \section{Các đại lượng đánh giá}\label{sec:ch02-dai-luong-danh-gia}
 
+Để nói hệ thống “tốt” hay “chưa tốt” một cách khách quan, cần những đại lượng đo được. Mục này nhắc lại các đại lượng chung về độ chính xác và hiệu năng; các chỉ tiêu cụ thể Q1--Q5 của hệ thống được đặt ra ở \secref{sec:ch04-chi-tieu-danh-gia}.
+
 \subsection{Độ chính xác nhận diện và phát hiện}
 
-\placeholder{Chuyển từ bản draft (Giai đoạn 3).}
+Một hộp dự đoán được coi là đúng khi IoU với hộp nhãn thật vượt một ngưỡng nhất định (thông lệ là 0,5). Từ đó có ba đại lượng: TP (phát hiện đúng), FP (hộp sai, dẫn đến báo động giả) và FN (người thật bị bỏ sót), cho ra hai chỉ số:
+\begin{equation}\label{eq:ch02-precision-recall}
+  \mathrm{Precision}=\frac{TP}{TP+FP},\qquad \mathrm{Recall}=\frac{TP}{TP+FN}
+\end{equation}
+Precision cho biết trong số hộp hệ thống báo thì đúng bao nhiêu; Recall cho biết trong số người thật thì tìm thấy bao nhiêu. Hai chỉ số đánh đổi nhau theo ngưỡng độ tin cậy: hạ ngưỡng thì Recall tăng nhưng Precision giảm. Với camera an ninh, bỏ sót nguy hiểm hơn nên ưu tiên Recall.
+
+\begin{vidu}\label{vd:ch02-precision-recall}
+Trong một đoạn video có 12 người xuất hiện, hệ thống phát hiện đúng 8 người, báo thừa 2 hộp sai và bỏ sót 4 người. Khi đó $TP=8$, $FP=2$, $FN=4$, nên $\mathrm{Precision}=8/10=\num{0.80}$ và $\mathrm{Recall}=8/12\approx\num{0.67}$.
+\end{vidu}
+
+Cách đếm tương tự dùng được cho việc phân biệt người quen với người lạ: nhận nhầm người lạ thành người quen là lỗi nguy hiểm hơn, còn nhận nhầm người quen thành người lạ gây báo động giả (\secref{sec:ch02-nhan-mat}). Để kết quả khách quan, các chỉ số cần được tính trên dữ liệu kiểm thử tách riêng khỏi dữ liệu dùng để chọn ngưỡng.
 
 \subsection{Hiệu năng thời gian thực}
 
-\placeholder{Chuyển từ bản draft (Giai đoạn 3).}
+FPS (số khung hình xử lý mỗi giây) phản ánh độ mượt của hệ thống. Độ trễ gồm thời gian xử lý một khung của mô hình và độ trễ cảnh báo, tính từ lúc vi phạm xảy ra đến lúc phát cảnh báo. Vì thỉnh thoảng có những khung chậm hơn hẳn, kết quả đo nên báo cáo bằng trung vị và p95 (95\,\% số lần đo nhanh hơn mốc này) thay vì chỉ dùng trung bình. Ngoài ra, số báo động giả do người dùng đánh dấu được dùng để đánh giá chất lượng cảnh báo.

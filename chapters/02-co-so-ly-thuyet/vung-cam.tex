@@ -1,9 +1,62 @@
 \section{Xét vùng cấm bằng thuật toán Ray-Casting}\label{sec:ch02-vung-cam}
 
+Sau khi biết ai là người lạ và họ đang ở đâu, hệ thống cần trả lời một câu hỏi hình học: người đó có đứng trong vùng cấm hay không. Mục này trình bày cách biểu diễn vùng cấm và thuật toán kiểm tra một điểm nằm trong hay ngoài đa giác. Các luật cảnh báo dựa trên kết quả này được trình bày ở \chapref{ch:thiet-ke}.
+
 \subsection{Tọa độ chuẩn hóa}
 
-\placeholder{Chuyển từ bản draft (Giai đoạn 3).}
+Vùng cấm là một đa giác (tối thiểu 3 đỉnh) do người dùng vẽ trên hình. Tọa độ mỗi đỉnh được lưu theo tỉ lệ so với kích thước khung hình thay vì theo pixel:
+\begin{equation}\label{eq:ch02-chuan-hoa}
+  x_{n}=\frac{x_{px}}{W},\qquad y_{n}=\frac{y_{px}}{H}
+\end{equation}
+với gốc $(0;0)$ ở góc trên-trái, $(1;1)$ ở góc dưới-phải; $W$ và $H$ là chiều rộng và chiều cao khung hình. Nhờ vậy vùng cấm không bị lệch khi đổi độ phân giải camera hoặc khi hình trên web co giãn.
+
+\begin{vidu}\label{vd:ch02-chuan-hoa}
+Với khung hình $1280\times 720$, đỉnh ở pixel $(640;180)$ được lưu là $(640/1280;\ 180/720)=(\num{0.5};\ \num{0.25})$. Đổi sang khung $640\times 360$, đỉnh này vẫn là $(\num{0.5};\ \num{0.25})$ và nằm ở pixel $(320;90)$.
+\end{vidu}
 
 \subsection{Điểm chân và thuật toán Ray-Casting}
 
-\placeholder{Chuyển từ bản draft (Giai đoạn 3).}
+Hộp bao quanh người vừa rộng vừa cao nên không thể dùng cả hộp để xét người đã vào vùng cấm hay chưa. Hệ thống lấy điểm chân, là trung điểm cạnh đáy của hộp, làm vị trí đứng thực tế trên sàn:
+\begin{equation}\label{eq:ch02-diem-chan}
+  P_{chan}=\left(\frac{x_1+x_2}{2},\ y_2\right)
+\end{equation}
+trong đó $(x_1;y_1)$ và $(x_2;y_2)$ là góc trên-trái và góc dưới-phải của hộp.
+
+\begin{vidu}\label{vd:ch02-diem-chan}
+Khung hình $1280\times 720$, hộp người có góc trên-trái $(400;100)$ và góc dưới-phải $(600;500)$. Điểm chân là $P_{chan}=((400+600)/2;\ 500)=(500;500)$, sau chuẩn hóa theo \eqnref{eq:ch02-chuan-hoa} là $(\num{0.39};\ \num{0.69})$.
+\end{vidu}
+
+Để kiểm tra điểm $P$ nằm trong hay ngoài đa giác, thuật toán Ray-Casting bắn từ $P$ một tia nằm ngang sang phải và đếm số lần tia cắt các cạnh của đa giác (\ttref{tt:ch02-ray-casting}, \figref{fig:ch02-ray-casting}): số lần cắt lẻ thì $P$ ở trong, số lần cắt chẵn (kể cả 0) thì $P$ ở ngoài. Lý do là mỗi lần cắt một cạnh tương ứng một lần đi qua biên và đổi trạng thái ngoài $\leftrightarrow$ trong, trong khi tia kết thúc ở vô cực (chắc chắn nằm ngoài). Cách đếm này đúng cả với đa giác lõm và chỉ cần duyệt mỗi cạnh một lần, độ phức tạp $O(n)$ với $n$ là số đỉnh, nên không gây độ trễ.
+
+Tia từ $P=(x_P;y_P)$ cắt cạnh nối hai đỉnh $(x_i;y_i)$ và $(x_j;y_j)$ khi hai đỉnh nằm ở hai phía của đường ngang qua $P$ và giao điểm nằm bên phải $P$:
+\begin{equation}\label{eq:ch02-cat-canh}
+  (y_i>y_P)\neq(y_j>y_P)\ \ \text{và}\ \ x_P<x_i+\frac{(y_P-y_i)(x_j-x_i)}{y_j-y_i}
+\end{equation}
+
+\begin{thuattoan}[Ray-Casting]\label{tt:ch02-ray-casting}
+\begin{cacbuoc}
+  \item Đặt biến đếm $d=0$.
+  \item Với mỗi cạnh của đa giác, kiểm tra điều kiện \eqnref{eq:ch02-cat-canh}; nếu đúng thì tăng $d$ thêm 1.
+  \item Nếu $d$ lẻ thì $P$ nằm trong vùng cấm; nếu $d$ chẵn thì $P$ nằm ngoài.
+\end{cacbuoc}
+\end{thuattoan}
+
+\begin{figure}[htbp]
+  \begin{tikzpicture}[x=1.1cm,y=0.9cm,font=\footnotesize]
+    \draw[bkblue, thick, fill=bkblue!10] (0,0)--(4,0)--(4,1.5)--(2,1.5)--(2,3)--(0,3)--cycle;
+    \foreach \px/\py/\c in {1/2.2/{P_1}, 3/2.2/{P_2}, 3/0.7/{P_3}}{
+      \fill (\px,\py) circle (1.6pt) node[above left=-1pt] {$\c$};
+      \draw[bk flow dash] (\px,\py)--(5.6,\py);
+    }
+    \fill[bkblue] (2,2.2) circle (1.6pt);
+    \fill[bkblue] (4,0.7) circle (1.6pt);
+    \node[anchor=west] at (5.7,2.2) {$P_1$: 1 lần cắt, ở trong};
+    \node[anchor=west] at (5.7,1.5) {$P_2$: 0 lần cắt, ở ngoài};
+    \node[anchor=west] at (5.7,0.7) {$P_3$: 1 lần cắt, ở trong};
+  \end{tikzpicture}
+  \caption{Ray-Casting trên một đa giác lõm; chấm xanh là giao điểm của tia với biên}\label{fig:ch02-ray-casting}
+\end{figure}
+
+\begin{vidu}\label{vd:ch02-ray-casting}
+Xét đa giác lõm trong \figref{fig:ch02-ray-casting} với các đỉnh $(0;0)$, $(4;0)$, $(4;\num{1.5})$, $(2;\num{1.5})$, $(2;3)$, $(0;3)$. Với $P_1=(1;\num{2.2})$, chỉ có hai cạnh $x=0$ và $x=2$ có hai đỉnh ở hai phía của đường $y=\num{2.2}$; giao điểm của cạnh $x=0$ nằm bên trái $P_1$ nên không tính, giao điểm $(2;\num{2.2})$ của cạnh $x=2$ nằm bên phải nên được tính. Vậy $d=1$ (lẻ): $P_1$ ở trong. Với $P_2=(3;\num{2.2})$, nằm trong chỗ lõm, cả hai giao điểm đều nằm bên trái $P_2$ nên $d=0$ (chẵn): $P_2$ ở ngoài, dù nằm giữa hai phần của đa giác.
+\end{vidu}

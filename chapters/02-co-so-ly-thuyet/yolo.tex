@@ -1,13 +1,43 @@
 \section{Phát hiện người bằng YOLO}\label{sec:ch02-yolo}
 
+Khâu đầu tiên của chuỗi xử lý là tìm xem trong mỗi khung hình có người hay không và ở đâu. Mục này nhắc lại bài toán phát hiện đối tượng, nguyên lý của họ mô hình YOLO và vai trò của nó trong hệ thống.
+
 \subsection{Bài toán và các khái niệm cơ bản}
 
-\placeholder{Chuyển từ bản draft (Giai đoạn 3).}
+Phát hiện đối tượng là bài toán xác định vị trí và loại của các đối tượng trong ảnh. Với mỗi đối tượng, mô hình trả về một hộp bao (\textit{bounding box}) gồm tọa độ góc trên-trái và góc dưới-phải, cùng một độ tin cậy (\textit{confidence}, từ 0 đến 1) cho biết mô hình chắc chắn đến đâu. Hệ thống chỉ giữ các hộp có độ tin cậy vượt một ngưỡng nhất định.
+
+Để đo mức độ trùng nhau giữa hai hộp, người ta dùng IoU (\textit{Intersection over Union}), bằng diện tích phần giao chia cho diện tích phần hợp (\figref{fig:ch02-iou}):
+\begin{equation}\label{eq:ch02-iou}
+  \mathrm{IoU}(A,B)=\frac{|A\cap B|}{|A\cup B|}
+\end{equation}
+IoU bằng 1 khi hai hộp trùng khít và bằng 0 khi không chạm nhau. Đại lượng này được dùng lại ở bước loại hộp trùng, bước theo dõi (\secref{sec:ch02-theo-doi}) và bước đánh giá (\secref{sec:ch02-dai-luong-danh-gia}).
+
+\begin{figure}[htbp]
+  \begin{tikzpicture}[x=0.7cm,y=0.7cm]
+    \fill[bkblue!30] (2,1) rectangle (4,4);
+    \draw[bkblue, thick] (0,0) rectangle (4,4);
+    \draw[black!75, thick, dashed] (2,1) rectangle (6,5);
+    \node[font=\small] at (0.6,3.4) {$A$};
+    \node[font=\small] at (5.4,4.4) {$B$};
+    \node[font=\small] at (3,2.5) {$A\cap B$};
+  \end{tikzpicture}
+  \caption{Minh họa IoU của hai hộp $A$ (nét liền) và $B$ (nét đứt): phần tô màu là phần giao, toàn bộ phần bị hai hộp phủ là phần hợp}\label{fig:ch02-iou}
+\end{figure}
+
+\begin{vidu}\label{vd:ch02-iou}
+Như \figref{fig:ch02-iou}, hộp $A$ có hai góc đối diện $(0;0)$ và $(4;4)$, hộp $B$ có $(2;1)$ và $(6;5)$ (đơn vị tùy ý). Phần giao là hình chữ nhật $2\times 3=6$, phần hợp là $16+16-6=26$. Vậy $\mathrm{IoU}(A,B)=6/26\approx\num{0.23}$.
+\end{vidu}
 
 \subsection{Nguyên lý của YOLO}
 
-\placeholder{Chuyển từ bản draft (Giai đoạn 3).}
+YOLO (\textit{You Only Look Once}) \cite{redmon-2016-yolo} là họ mô hình phát hiện đối tượng dựa trên mạng nơ-ron tích chập (CNN). CNN trượt các bộ lọc nhỏ lên ảnh để trích đặc trưng: các tầng đầu nhận ra cạnh, góc; các tầng sau ghép thành những hình dạng phức tạp hơn như tay, chân, dáng người. Khác với các mô hình hai giai đoạn như Faster R-CNN (đề xuất vùng có thể chứa vật rồi mới phân loại), YOLO là mô hình một giai đoạn (\textit{one-stage}): toàn bộ ảnh đi qua mạng một lần duy nhất để dự đoán đồng thời vị trí và loại đối tượng, nên đạt tốc độ cao, phù hợp với giám sát thời gian thực.
+
+Một người thường bị mạng dự đoán bằng nhiều hộp chồng lên nhau. Bước NMS (\textit{Non-Maximum Suppression}) giữ hộp có độ tin cậy cao nhất và loại các hộp chồng lên nó quá nhiều theo IoU, để mỗi người còn đúng một hộp. Như vậy, quy trình tổng quát là: ảnh được đưa về kích thước chuẩn, đi qua CNN để dự đoán hộp, NMS lọc hộp trùng, rồi cho ra danh sách người trong khung hình.
 
 \subsection{Vai trò trong hệ thống}
 
-\placeholder{Chuyển từ bản draft (Giai đoạn 3).}
+Hệ thống dùng mô hình \YoloModel\ của Ultralytics \cite{jocher-2024-yolo11} với trọng số huấn luyện sẵn trên bộ dữ liệu COCO, dùng nguyên trạng và chỉ giữ lại lớp “person”. Mỗi đời YOLO có nhiều cỡ mô hình (n, s, m, \ldots): cỡ lớn chính xác hơn nhưng chạy chậm hơn, nên việc chọn cỡ là một đánh đổi giữa độ chính xác và tốc độ. Kích thước ảnh đầu vào cũng ảnh hưởng theo hướng tương tự (\qref{req:ch04-q5}). Kết quả của bước này, gồm hộp và độ tin cậy của từng người, là đầu vào của bộ theo dõi.
+
+\begin{nhanxet}
+Ngưỡng độ tin cậy được đặt thấp để hạn chế bỏ sót người; các trường hợp phát hiện nhầm sẽ được lọc tiếp ở các bước sau. Với camera an ninh, bỏ sót người nguy hiểm hơn là báo thừa một hộp.
+\end{nhanxet}

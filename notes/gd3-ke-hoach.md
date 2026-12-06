@@ -44,9 +44,9 @@ File này là nguồn duy nhất cho "đang làm tới đâu" của Giai đoạn
 - Xong khi: không còn "3 tiếng" hay Mức 3 trong chương.
 
 ### Bước 3. Chương 2: Cơ sở lý thuyết
-- [ ] **3a** (vừa): YOLO; ByteTrack.
-- [ ] **3b** (vừa): nhận diện khuôn mặt; vùng cấm và Ray-Casting (bỏ 2.4.3).
-- [ ] **3c** (vừa): lưu trữ và truyền dữ liệu (gộp SQLite, FastAPI, MJPEG; bỏ WebSocket); các đại lượng đánh giá.
+- [x] **3a** (vừa; **xong 06/12/2026**): YOLO (dẫn YOLO11 thay YOLOv8); ByteTrack; hình IoU và ghép hai vòng; thuật toán ghép hai vòng.
+- [x] **3b** (vừa; **xong 06/12/2026**): nhận diện khuôn mặt; vùng cấm và Ray-Casting (bỏ 2.4.3); hình nhận mặt và ray-casting.
+- [x] **3c** (vừa; **xong 06/12/2026**): lưu trữ và truyền dữ liệu (gộp SQLite, FastAPI, MJPEG; bỏ WebSocket); các đại lượng đánh giá; Tóm tắt chương; Bảng 2.1 chuỗi xử lý.
 - Xong khi: công thức có `\label{eq:...}`; chương chỉ nói "là gì", không có tham số của nhóm.
 
 ### Bước 4. Chương 5: Thiết kế (viết lại nhiều, chia bốn)

@@ -1,13 +1,25 @@
 \section{Lưu trữ sự kiện và truyền dữ liệu}\label{sec:ch02-luu-tru-truyen}
 
+Kết quả xử lý của hệ thống phải được lưu lại để tra cứu và đưa lên giao diện web để xem. Mục này giới thiệu ba công nghệ đảm nhiệm việc đó: SQLite để lưu sự kiện, FastAPI để cung cấp API và MJPEG để truyền hình trực tiếp.
+
 \subsection{SQLite và chế độ WAL}
 
-\placeholder{Chuyển từ bản draft (Giai đoạn 3).}
+SQLite \cite{sqlite-consortium-sqlite} là hệ quản trị cơ sở dữ liệu quan hệ không máy chủ (\textit{serverless}): toàn bộ dữ liệu nằm trong một tệp duy nhất và được thư viện nhúng trực tiếp vào chương trình, không cần cài đặt hay chạy tiến trình riêng như MySQL hay PostgreSQL. SQLite dùng ngôn ngữ SQL chuẩn và đảm bảo tính chất ACID nên dữ liệu không bị hỏng khi mất điện đột ngột, rất phù hợp với hệ thống giám sát chạy trên một máy.
+
+Hệ thống bật chế độ WAL (\textit{Write-Ahead Logging}): thay đổi được ghi nối tiếp vào một tệp nhật ký trước rồi mới gộp vào tệp chính, nhờ đó việc đọc không bị chặn bởi việc ghi. Luồng AI có thể ghi một sự kiện mới trong khi giao diện web vẫn đọc danh sách sự kiện bình thường.
+
+Cơ sở dữ liệu chỉ lưu siêu dữ liệu dạng chữ và số của sự kiện (camera, loại sự kiện, thời điểm, ID, lý do báo, đường dẫn đến ảnh), còn ảnh bằng chứng được lưu riêng thành tệp. Cách tách này giữ cho cơ sở dữ liệu nhỏ gọn, truy vấn nhanh và cho phép dọn ảnh cũ độc lập với nhật ký.
 
 \subsection{FastAPI và REST API}
 
-\placeholder{Chuyển từ bản draft (Giai đoạn 3).}
+FastAPI \cite{ramirez-fastapi} là framework Python dùng để xây dựng API, dựa trên chuẩn ASGI (kết hợp Starlette và Pydantic) nên xử lý bất đồng bộ được nhiều kết nối cùng lúc mà không làm nghẽn luồng chính. Trong hệ thống, FastAPI là máy chủ trung tâm chạy song song với luồng AI.
+
+API kiểu REST (yêu cầu -- phản hồi) dùng cho các thao tác có chủ đích của người dùng như lấy danh sách sự kiện, xuất CSV, đánh dấu đã kiểm tra, vẽ vùng cấm, đăng ký người quen và đổi tham số. Nhờ vậy giao diện web không chỉ để xem mà còn điều chỉnh được tham số (mô hình phát hiện, luật cảnh báo, người quen) ngay khi hệ thống đang chạy mà không cần khởi động lại chương trình.
 
 \subsection{Truyền hình trực tiếp bằng MJPEG}
 
-\placeholder{Chuyển từ bản draft (Giai đoạn 3).}
+Hình ảnh thời gian thực không phù hợp với kiểu yêu cầu -- phản hồi, vì trình duyệt sẽ phải xin từng khung. MJPEG (\textit{Motion JPEG}) là cách truyền video đơn giản: máy chủ nén mỗi khung thành một ảnh JPEG độc lập rồi gửi nối tiếp nhau trong một phản hồi HTTP kéo dài (kiểu \code{multipart/x-mixed-replace}), mỗi khung được ngăn cách bằng một dòng đánh dấu. Trình duyệt chỉ cần đặt luồng này vào thẻ \code{<img>} là hiển thị được, không cần thư viện JavaScript hay bộ giải mã video riêng.
+
+\begin{nhanxet}
+Vì mỗi khung là một ảnh JPEG độc lập nên MJPEG có độ trễ thấp và dễ cài đặt, nhưng tốn băng thông hơn các chuẩn nén có dùng sự giống nhau giữa các khung. Với hệ thống chạy trên một máy và xem qua mạng cục bộ, đây là sự đánh đổi chấp nhận được.
+\end{nhanxet}

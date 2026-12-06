@@ -1,17 +1,58 @@
 \section{Theo dõi đối tượng bằng ByteTrack}\label{sec:ch02-theo-doi}
 
+Kết quả phát hiện của từng khung hình độc lập với nhau. Mục này trình bày cách nối chúng theo thời gian bằng ByteTrack, gồm bài toán, hai công cụ nền tảng, điểm đặc biệt của thuật toán và các giới hạn của nó.
+
 \subsection{Bài toán theo dõi nhiều đối tượng}
 
-\placeholder{Chuyển từ bản draft (Giai đoạn 3).}
+Phát hiện chỉ cho biết mỗi khung hình có những người nào, chưa cho biết người ở khung này có phải người ở khung trước hay không. Bài toán theo dõi nhiều đối tượng (\textit{Multi-Object Tracking}) giải quyết việc này bằng cách gán cho mỗi người một định danh (ID) và giữ ID đó qua các khung hình liên tiếp. Có ID ổn định, hệ thống mới tính được một người đã hiện diện bao lâu và gán được kết quả nhận diện (quen hoặc lạ) cho đúng người. ByteTrack \cite{zhang-2022-bytetrack} thuộc hướng \textit{tracking-by-detection}: bộ phát hiện chạy trước, bộ theo dõi ghép các hộp mới với những người đang được theo dõi.
 
 \subsection{Hai công cụ nền tảng}
 
-\placeholder{Chuyển từ bản draft (Giai đoạn 3).}
+\textbf{Bộ lọc Kalman} mô hình hóa chuyển động của từng người (vị trí và vận tốc) để dự đoán hộp ở khung kế tiếp, rồi hiệu chỉnh khi có kết quả đo mới. Nhờ vậy, người bị che trong thời gian ngắn vẫn được dự đoán vị trí.
+
+\textbf{Thuật toán Hungary} giải bài toán ghép cặp tối ưu giữa các người đang theo dõi và các hộp mới sao cho tổng chi phí nhỏ nhất, với chi phí của một cặp là $(1-\mathrm{IoU})$:
+\begin{equation}\label{eq:ch02-chi-phi-ghep}
+  c(i,j)=1-\mathrm{IoU}(T_i,D_j)
+\end{equation}
+trong đó $T_i$ là hộp Kalman dự đoán của người thứ $i$ và $D_j$ là hộp phát hiện thứ $j$ (một số bản cài đặt còn nhân thêm độ tin cậy của hộp vào IoU). So với cách ghép tham lam (chọn cặp tốt nhất trước), Hungary xét toàn bộ bài toán nên tránh được trường hợp một cặp đẹp khiến các cặp còn lại bị ghép kém.
+
+\begin{vidu}\label{vd:ch02-hungary}
+Hai người $A$, $B$ và hai hộp $1$, $2$ có chi phí $c(A,1)=\num{0.1}$, $c(A,2)=\num{0.2}$, $c(B,1)=\num{0.2}$, $c(B,2)=\num{0.9}$. Ghép tham lam chọn cặp rẻ nhất $(A,1)$ trước, buộc $B$ ghép với hộp $2$: tổng chi phí $\num{0.1}+\num{0.9}=\num{1.0}$. Thuật toán Hungary chọn $(A,2)$ và $(B,1)$ với tổng $\num{0.2}+\num{0.2}=\num{0.4}$, nhỏ hơn.
+\end{vidu}
 
 \subsection{Điểm đặc biệt của ByteTrack}
 
-\placeholder{Chuyển từ bản draft (Giai đoạn 3).}
+Ở mỗi khung hình, ByteTrack ghép hai vòng (\ttref{tt:ch02-bytetrack}, \figref{fig:ch02-bytetrack}). Vòng 1 ghép các hộp có độ tin cậy cao với những người đang theo dõi (sau khi Kalman dự đoán vị trí). Vòng 2 dùng các hộp có độ tin cậy thấp, thường là người bị che một phần, để ghép nốt các trường hợp còn lại. Nhiều thuật toán bỏ đi các hộp độ tin cậy thấp nên dễ mất ID khi người bị che, còn ByteTrack tận dụng chúng nên giữ ID tốt hơn \cite{zhang-2022-bytetrack}. Hộp độ tin cậy cao không ghép được với ai sẽ tạo ID mới; người không ghép được thì được giữ lại một khoảng thời gian ngắn phòng khi xuất hiện lại, quá thời gian đó mới bị xóa.
+
+\begin{thuattoan}[Ghép hai vòng của ByteTrack]\label{tt:ch02-bytetrack}
+\begin{cacbuoc}
+  \item Dùng Kalman dự đoán hộp ở khung hiện tại cho mọi người đang theo dõi.
+  \item Chia các hộp phát hiện thành hai nhóm theo độ tin cậy: cao và thấp.
+  \item Vòng 1: ghép hộp độ tin cậy cao với người đang theo dõi bằng thuật toán Hungary, chi phí theo \eqnref{eq:ch02-chi-phi-ghep}.
+  \item Vòng 2: ghép hộp độ tin cậy thấp với những người chưa được ghép ở vòng 1, cũng theo IoU.
+  \item Cập nhật Kalman cho người đã ghép; hộp độ tin cậy cao còn lại tạo ID mới.
+  \item Người không ghép được ở cả hai vòng được giữ lại một khoảng thời gian ngắn; quá thời gian đó thì xóa.
+\end{cacbuoc}
+\end{thuattoan}
+
+\begin{figure}[htbp]
+  \begin{tikzpicture}[font=\footnotesize]
+    \node[bk ext, text width=2cm] (det) at (0,0) {Hộp phát hiện của khung};
+    \node[bk module, text width=2cm] (split) at (3.1,0) {Tách theo độ tin cậy};
+    \node[bk module, text width=3.3cm] (hi) at (6.9,1.4) {Vòng 1: ghép hộp độ tin cậy \textbf{cao} với người đang theo dõi};
+    \node[bk module, text width=3.3cm] (lo) at (6.9,-1.4) {Vòng 2: ghép hộp độ tin cậy \textbf{thấp} với người còn lại};
+    \node[bk module, text width=3.2cm] (o1) at (12.0,1.4) {Cập nhật vị trí; hộp cao chưa ghép: \textbf{ID mới}};
+    \node[bk module, text width=3.2cm] (o2) at (12.0,-1.4) {Người chưa ghép: giữ ngắn, quá hạn thì \textbf{xóa}};
+    \draw[bk flow] (det)--(split);
+    \draw[bk flow] (split.east)--++(0.35,0)|-(hi.west);
+    \draw[bk flow] (split.east)--++(0.35,0)|-(lo.west);
+    \draw[bk flow] (hi.south)--node[bk lbl,right]{người chưa ghép}(lo.north);
+    \draw[bk flow] (hi)--(o1);
+    \draw[bk flow] (lo)--(o2);
+  \end{tikzpicture}
+  \caption{Hai vòng ghép cặp của ByteTrack trong một khung hình}\label{fig:ch02-bytetrack}
+\end{figure}
 
 \subsection{Ưu điểm và giới hạn}
 
-\placeholder{Chuyển từ bản draft (Giai đoạn 3).}
+ByteTrack chỉ dùng chuyển động và IoU, không phân tích ngoại hình nên rất nhẹ. Đổi lại, khi hai người đi giao nhau hoặc một người bị che quá lâu, ID có thể bị đổi hoặc cấp mới. Hệ thống khắc phục bằng cách kiểm tra lại danh tính định kỳ qua nhận diện khuôn mặt (\secref{sec:ch02-nhan-mat}). Một lựa chọn khác là DeepSORT \cite{wojke-2017-deepsort}, thuật toán có thêm đặc trưng ngoại hình nên giữ ID tốt hơn khi giao nhau nhưng tốn nhiều tài nguyên hơn.

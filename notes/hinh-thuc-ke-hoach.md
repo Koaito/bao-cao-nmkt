@@ -58,6 +58,8 @@ File này là nguồn duy nhất cho "đã làm tới đâu" về **hình thức
 - [x] Lề 3/2/2/2 cm, cách đoạn 4 pt, tắt ngắt từ, nhãn "(1)" cho danh sách có thứ tự. Nới lại cột bảng `so-sanh-giai-phap.tex` (tràn do tắt ngắt từ).
 - Kết quả đo: 40 trang; 0 overfull; `make check` không lỗi.
 
+**F1d (06/12/2026):** giãn hàng bảng: `\arraystretch` 1,2 → 1,5 trong `preamble/floats.tex` (bỏ hệ số riêng 1,35 ở `yeu-cau-chuc-nang.tex`). Build 0 overfull. Muốn thoáng/chặt hơn chỉ sửa một số ở `floats.tex`.
+
 ### F2. "Thẻ hình thức" gắn vào mỗi zip của GĐ3
 Cuối mỗi bước: `make check`, kiểm tra overfull, xem lại các trang của chương đó theo các mục sau.
 - Mỗi mục có câu dẫn trước tiểu mục.

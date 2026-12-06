@@ -10,12 +10,12 @@ Hành động: GIỮ (sửa nhẹ) · VIẾT LẠI · MỚI · GỘP · CHỜ S�
 | 01-tong-quan | muc-tieu.tex | VIẾT LẠI | 1.3 | đã chuyển; còn nghi ngờ (luật ở lại thuộc Mức 1 nhưng cần ID theo dõi) | Hai mức, gắn Q1/Q2/Q5 với Mức 1 và Q3/Q4 với Mức 2; không còn "3 tiếng", "theo khung giờ", "3 ngày", Mức 3 |
 | 01-tong-quan | pham-vi-khai-niem.tex | MỚI | (không có) | đã chuyển | Bảng 1.1 (làm / không làm) và Bảng 1.2 (người quen, người lạ, người qua đường, kẻ đột nhập); nguồn Excel mục B, C, `docs/brain/tu-dien.md`, `quyet-dinh/khong-fine-tune-yolo.md` |
 | 01-tong-quan | bo-cuc.tex | MỚI | (không có) | chưa chuyển | Viết sau cùng |
-| 02-co-so-ly-thuyet | yolo.tex | GIỮ | 2.1 | chưa chuyển | Tên model YOLO11m; thay tài liệu [17] |
-| 02-co-so-ly-thuyet | theo-doi.tex | GIỮ | 2.2 | chưa chuyển | DeepSORT chỉ nhắc ngắn |
-| 02-co-so-ly-thuyet | nhan-mat.tex | GIỮ | 2.3 | chưa chuyển | Ngưỡng 0,45; phần bỏ phiếu chỉ nêu nguyên lý |
-| 02-co-so-ly-thuyet | vung-cam.tex | GIỮ | 2.4.1-2.4.2 | chưa chuyển | Bỏ 2.4.3 (luật cảnh báo) chuyển sang Chương 5 |
-| 02-co-so-ly-thuyet | luu-tru-truyen.tex | GỘP | 2.5 + 2.6 | chưa chuyển | Không dùng WebSocket; xử lý tài liệu [20] |
-| 02-co-so-ly-thuyet | dai-luong-danh-gia.tex | GIỮ | 2.7 | chưa chuyển | Bỏ câu "tập huấn luyện"; Q1-Q5 định nghĩa ở Chương 4 |
+| 02-co-so-ly-thuyet | yolo.tex | GIỮ | 2.1 | đã chuyển 06/12 | Tên model YOLO11m; thay tài liệu [17] |
+| 02-co-so-ly-thuyet | theo-doi.tex | GIỮ | 2.2 | đã chuyển 06/12 | DeepSORT chỉ nhắc ngắn |
+| 02-co-so-ly-thuyet | nhan-mat.tex | GIỮ | 2.3 | đã chuyển 06/12 | Ngưỡng 0,45; phần bỏ phiếu chỉ nêu nguyên lý |
+| 02-co-so-ly-thuyet | vung-cam.tex | GIỮ | 2.4.1-2.4.2 | đã chuyển 06/12 | Bỏ 2.4.3 (luật cảnh báo) chuyển sang Chương 5 |
+| 02-co-so-ly-thuyet | luu-tru-truyen.tex | GỘP | 2.5 + 2.6 | đã chuyển 06/12 | Không dùng WebSocket; xử lý tài liệu [20] |
+| 02-co-so-ly-thuyet | dai-luong-danh-gia.tex | GIỮ | 2.7 | đã chuyển 06/12 | Bỏ câu "tập huấn luyện"; Q1-Q5 định nghĩa ở Chương 4 |
 | 03-du-lieu | anh-nguoi-quen.tex | VIẾT LẠI | 3.1.3 | chưa chuyển | 3 người, 8 ảnh mỗi người; không đưa ảnh vào repo |
 | 03-du-lieu | video-kich-ban.tex | CHỜ SỐ LIỆU | 3.1.1-3.1.2, 3.2.1 | chờ số liệu | Video mạng chỉ để làm quen, không dùng để đo; clip nhóm quay tuần 07-13/12, đã có 1 nhóm đồng ý |
 | 03-du-lieu | so-do-van-hanh.tex | MỚI | (không có) | chưa chuyển | data/metrics, data/bench, tools/*, /api/events/summary |

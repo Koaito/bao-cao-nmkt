@@ -22,7 +22,7 @@
 
 \subsection{Mô hình sử dụng}\label{sec:ch04-mo-hinh-su-dung}
 
-\noindent\textbf{Phát hiện người} (\reqref{req:ch04-cn-phat-hien}). \YoloModel~\cite{jocher-2023-ultralytics}, chỉ lấy lớp người (\code{person}) của bộ COCO, kích thước ảnh đầu vào mặc định \YoloImgsz, ngưỡng tin cậy \YoloConf, chạy FP32 trên GPU. Nếu hết bộ nhớ GPU, hệ thống tự hạ kích thước ảnh theo chuỗi \num{960} $\rightarrow$ \num{640} $\rightarrow$ \num{512} $\rightarrow$ \num{416} $\rightarrow$ \num{320} $\rightarrow$ CPU; model có thể được đổi khi đang chạy.
+\noindent\textbf{Phát hiện người} (\reqref{req:ch04-cn-phat-hien}). \YoloModel~\cite{jocher-2024-yolo11}, chỉ lấy lớp người (\code{person}) của bộ COCO, kích thước ảnh đầu vào mặc định \YoloImgsz, ngưỡng tin cậy \YoloConf, chạy FP32 trên GPU. Nếu hết bộ nhớ GPU, hệ thống tự hạ kích thước ảnh theo chuỗi \num{960} $\rightarrow$ \num{640} $\rightarrow$ \num{512} $\rightarrow$ \num{416} $\rightarrow$ \num{320} $\rightarrow$ CPU; model có thể được đổi khi đang chạy.
 
 \noindent\textbf{Theo dõi} (\reqref{req:ch04-cn-theo-doi}). ByteTrack~\cite{zhang-2022-bytetrack} mặc định; DeepSORT~\cite{wojke-2017-deepsort} là lựa chọn thứ hai, chọn bằng tham số \code{track.algorithm} trong cấu hình.
 
