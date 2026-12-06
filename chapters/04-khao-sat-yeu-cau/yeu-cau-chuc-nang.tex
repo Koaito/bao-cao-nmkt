@@ -1,3 +1,38 @@
 \section{Yêu cầu chức năng của hệ thống}\label{sec:ch04-yeu-cau-chuc-nang}
 
-\placeholder{Chuyển từ bản draft (Giai đoạn 3).}
+Các yêu cầu chức năng của camera được chia theo hai mức ưu tiên đã nêu ở \secref{sec:ch01-muc-tieu}: Mức 1 là phần lõi để hệ thống phát hiện người lạ và cảnh báo được; Mức 2 bổ sung theo dõi bằng ID, nhận diện người quen và giao diện web. \tabref{tab:ch04-yeu-cau-chuc-nang} liệt kê các yêu cầu, mỗi yêu cầu có số thứ tự để các chương sau tham chiếu. Các yêu cầu về tốc độ và độ chính xác không nằm trong bảng này mà được đặt thành chỉ tiêu Q1--Q5 ở \secref{sec:ch04-chi-tieu-danh-gia}.
+
+\begingroup
+\small
+\renewcommand{\arraystretch}{1.35}
+\begin{longtable}{@{}C{1.1cm}L{11.6cm}C{1.4cm}@{}}
+  \caption{Yêu cầu chức năng của hệ thống}\label{tab:ch04-yeu-cau-chuc-nang}\\
+  \toprule
+  \textbf{STT} & \textbf{Yêu cầu} & \textbf{Mức}\\
+  \midrule
+  \endfirsthead
+  \toprule
+  \textbf{STT} & \textbf{Yêu cầu} & \textbf{Mức}\\
+  \midrule
+  \endhead
+  \midrule
+  \multicolumn{3}{r}{\footnotesize\textit{(còn tiếp ở trang sau)}}\\
+  \endfoot
+  \bottomrule
+  \endlastfoot
+  \reqcn{req:ch04-cn-webcam} & Đọc hình trực tiếp từ webcam USB; khi mất tín hiệu thì ghi lại thời gian mất tín hiệu và tự nối lại khi webcam hoạt động trở lại & 1\\
+  \reqcn{req:ch04-cn-phat-hien} & Phát hiện người trong từng khung hình & 1\\
+  \reqcn{req:ch04-cn-theo-doi} & Gán và giữ ID cho mỗi người qua các khung hình (ByteTrack hoặc DeepSORT, chọn bằng cấu hình) & 2\\
+  \reqcn{req:ch04-cn-nhan-mat} & Nhận mặt và phân loại mỗi người thành người quen (\code{known}), người lạ (\code{stranger}) hoặc chưa rõ (\code{pending}); người ở trạng thái chưa rõ liên tục quá \PendingSec\ giây được xử lý như người lạ & 2\\
+  \reqcn{req:ch04-cn-vung-cam} & Cho phép người dùng khai báo vùng cấm là đa giác từ ba đỉnh trở lên trên khung hình & 1\\
+  \reqcn{req:ch04-cn-luat} & Ở mọi chế độ, cảnh báo khi người lạ có chân trong vùng cấm hoặc có mặt liên tục từ \DwellSec\ giây trở lên; người quen không bao giờ bị cảnh báo & 1\\
+  \reqcn{req:ch04-cn-nghiem-ngat} & Chế độ nghiêm ngặt: công tắc bật bằng tay, bật cho đến khi tắt và được nhớ qua lần khởi động lại máy chủ (có thể tự bật theo khung giờ, mặc định tắt). Khi bật, hệ thống chụp ảnh người lạ (mỗi người một ảnh, hai ảnh cách nhau tối thiểu một khoảng chờ cấu hình được) và ghi thành sự kiện \code{capture}; chụp ảnh không phát âm và không phải lý do cảnh báo & 1\\
+  \reqcn{req:ch04-cn-canh-bao} & Mỗi vi phạm tạo âm thanh cảnh báo, ảnh bằng chứng và dòng log; âm thanh có thời gian chờ (cooldown) \CooldownSec\ giây giữa hai lần phát của cùng một camera, còn mọi vi phạm vẫn được lưu ảnh và ghi log & 1\\
+  \reqcn{req:ch04-cn-log} & Ghi log mỗi lần xuất hiện: người quen (\code{known}), người lạ (\code{stranger}), báo động (\code{intruder}), mất tín hiệu (\code{down}) và ảnh chụp của chế độ nghiêm ngặt (\code{capture}) & 1\\
+  \reqcn{req:ch04-cn-web-live} & Web xem hình trực tiếp, hiển thị FPS, số người và trạng thái từng camera & 2\\
+  \reqcn{req:ch04-cn-web-log} & Web hiển thị danh sách sự kiện cuộn được, lọc theo “Cần kiểm tra” hoặc “Tất cả”; đánh dấu đã xem, đánh giá cảnh báo là thật hoặc giả; tải toàn bộ sự kiện ra tệp CSV & 2\\
+  \reqcn{req:ch04-cn-web-banner} & Web hiển thị banner lỗi và cảnh báo của hệ thống (ví dụ mất kết nối, AI phải hạ cấp vì hết bộ nhớ GPU) với nhãn chữ LỖI hoặc CẢNH BÁO, không chỉ dùng màu & 2\\
+  \reqcn{req:ch04-cn-web-tham-so} & Chỉnh tham số trên web: model, kích thước ảnh đầu vào và ngưỡng tin cậy của YOLO; các tham số của luật (thời gian ở lại T, thời gian chờ giữa hai lần phát âm, thời gian chờ “chưa rõ”, khung giờ tự bật); mỗi nhóm kèm ghi chú cho biết thay đổi có hiệu lực ngay và có được lưu qua lần khởi động lại hay không & 2\\
+  \reqcn{req:ch04-cn-web-dang-ky} & Vẽ vùng cấm, thêm ảnh người quen (tải ảnh lên hoặc chụp từ camera) và nạp lại kho người quen ngay trên web & 2\\
+\end{longtable}
+\endgroup

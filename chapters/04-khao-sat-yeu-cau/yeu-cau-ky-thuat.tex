@@ -1,9 +1,29 @@
 \section{Yêu cầu kỹ thuật của hệ thống}\label{sec:ch04-yeu-cau-ky-thuat}
 
-\subsection{Phần cứng và phần mềm}
+\subsection{Phần cứng và phần mềm}\label{sec:ch04-phan-cung-phan-mem}
 
-\placeholder{Chuyển từ bản draft (Giai đoạn 3).}
+\tabref{tab:ch04-yeu-cau-phan-cung-mem} nêu các yêu cầu về phần cứng và phần mềm để chạy hệ thống.
 
-\subsection{Mô hình sử dụng}
+\begin{table}[htbp]
+  \caption{Yêu cầu về phần cứng và phần mềm}\label{tab:ch04-yeu-cau-phan-cung-mem}
+  \begin{tabular}{@{}L{3.6cm}L{10.7cm}@{}}
+    \toprule
+    \textbf{Hạng mục} & \textbf{Yêu cầu}\\
+    \midrule
+    Camera & Webcam USB, cấu hình \CamResolution, truy cập qua DirectShow, ưu tiên định dạng MJPG\\
+    Máy xử lý & Laptop chạy Windows; nên có GPU NVIDIA (CUDA) để đạt tốc độ thời gian thực, nếu không có thì phần AI tự chạy bằng CPU và chậm hơn\\
+    Ngôn ngữ và môi trường & Python \PythonRange\ (máy demo dùng \PythonDemo), phiên bản thư viện ghim trong tệp \code{constraints.txt}\\
+    Cấu hình & Một nguồn cấu hình YAML mặc định (\code{config.default.yaml}). Giá trị chỉnh trên web có hiệu lực ngay nhưng không được lưu; riêng hai công tắc của luật (chế độ nghiêm ngặt và tự bật theo khung giờ) được nhớ qua lần khởi động lại\\
+    Lưu trữ & SQLite (chế độ WAL) cho sự kiện; ảnh sự kiện lưu thành tệp và được xóa sau \num{30} ngày, dòng sự kiện vẫn giữ lại\\
+    Giao diện & HTML, CSS và JavaScript thuần, không cần bước biên dịch và không dùng thư viện ngoài; máy chủ FastAPI phục vụ trang web\\
+    \bottomrule
+  \end{tabular}
+\end{table}
 
-\placeholder{Chuyển từ bản draft (Giai đoạn 3).}
+\subsection{Mô hình sử dụng}\label{sec:ch04-mo-hinh-su-dung}
+
+\noindent\textbf{Phát hiện người} (\reqref{req:ch04-cn-phat-hien}). \YoloModel~\cite{jocher-2023-ultralytics}, chỉ lấy lớp người (\code{person}) của bộ COCO, kích thước ảnh đầu vào mặc định \YoloImgsz, ngưỡng tin cậy \YoloConf, chạy FP32 trên GPU. Nếu hết bộ nhớ GPU, hệ thống tự hạ kích thước ảnh theo chuỗi \num{960} $\rightarrow$ \num{640} $\rightarrow$ \num{512} $\rightarrow$ \num{416} $\rightarrow$ \num{320} $\rightarrow$ CPU; model có thể được đổi khi đang chạy.
+
+\noindent\textbf{Theo dõi} (\reqref{req:ch04-cn-theo-doi}). ByteTrack~\cite{zhang-2022-bytetrack} mặc định; DeepSORT~\cite{wojke-2017-deepsort} là lựa chọn thứ hai, chọn bằng tham số \code{track.algorithm} trong cấu hình.
+
+\noindent\textbf{Nhận diện} (\reqref{req:ch04-cn-nhan-mat}). InsightFace (gói \code{buffalo_l}) dùng phương pháp ArcFace~\cite{deng-2019-arcface,deepinsight-insightface-zoo}, chạy bằng ONNX Runtime trên GPU. Ngưỡng độ giống (cosine) mặc định \FaceThreshold.

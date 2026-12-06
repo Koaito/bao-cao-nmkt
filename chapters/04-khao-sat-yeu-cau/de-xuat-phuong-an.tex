@@ -1,9 +1,36 @@
 \section{Đề xuất phương án và lựa chọn giải pháp}\label{sec:ch04-de-xuat-phuong-an}
 
-\subsection{Phương án lựa chọn}
+\subsection{Phương án lựa chọn}\label{sec:ch04-phuong-an-lua-chon}
 
-\placeholder{Chuyển từ bản draft (Giai đoạn 3).}
+Từ khảo sát ở \secref{sec:ch04-so-sanh-giai-phap}, nhóm lựa chọn dùng webcam USB và laptop để chạy toàn bộ các chức năng phát hiện, theo dõi, nhận diện, luật cảnh báo và web. Nhóm hướng đến mục tiêu chi phí thấp (chỉ tốn \WebcamCost\ tiền webcam vì laptop có sẵn) và có dữ liệu do chính nhóm thu thập để toàn quyền thiết kế thuật toán và đo đạc. Tuy nhiên, nhược điểm là camera phụ thuộc vào hệ thống chạy trên laptop, chưa phải thiết bị hoạt động độc lập.
 
-\subsection{Lý do lựa chọn công nghệ}
+Ngoài ra, thiết kế vẫn giữ khả năng mở rộng sang nguồn hình khác: nguồn video của mỗi camera được khai báo trong cấu hình và có thể là số thứ tự webcam, tệp video hoặc địa chỉ RTSP. Việc dùng camera mạng thật nằm ngoài phạm vi dự án và được ghi ở \secref{sec:ch08-huong-phat-trien}.
 
-\placeholder{Chuyển từ bản draft (Giai đoạn 3).}
+\subsection{Lý do lựa chọn công nghệ}\label{sec:ch04-ly-do-cong-nghe}
+
+Mỗi khâu được chọn theo ba tiêu chí: tốc độ (để chạy thời gian thực trên laptop), độ chính xác và mức tiêu thụ tài nguyên. \tabref{tab:ch04-ly-do-cong-nghe} tóm tắt lý do chọn so với các phương án thường gặp. Đây là đánh giá định tính dựa trên đặc tính của thuật toán; các phương án thay thế chưa được nhóm chạy thử. Riêng họ YOLO, nhóm có đo tốc độ các cỡ n, s, m ở nhiều kích thước ảnh đầu vào; đó là chỉ tiêu Q5 (\secref{sec:ch04-chi-tieu-danh-gia}), kết quả trình bày ở \secref{sec:ch07-hieu-nang}.
+
+\begingroup
+\small
+\begin{longtable}{@{}L{2.2cm}L{3.0cm}L{3.0cm}L{6.1cm}@{}}
+    \caption{Lý do lựa chọn công nghệ cho từng khâu}\label{tab:ch04-ly-do-cong-nghe}\\
+    \toprule
+    \textbf{Khâu} & \textbf{Lựa chọn} & \textbf{Phương án thay thế} & \textbf{Lý do chọn}\\
+    \midrule
+    \endfirsthead
+    \toprule
+    \textbf{Khâu} & \textbf{Lựa chọn} & \textbf{Phương án thay thế} & \textbf{Lý do chọn}\\
+    \midrule
+    \endhead
+    \midrule
+    \multicolumn{4}{r}{\footnotesize\textit{(còn tiếp ở trang sau)}}\\
+    \endfoot
+    \bottomrule
+    \endlastfoot
+    Phát hiện người & \YoloModel~\cite{redmon-2016-yolo,jocher-2023-ultralytics} & SSD-MobileNet; Faster R-CNN; các cỡ YOLO nhỏ hơn (n, s) & Một giai đoạn nên đủ nhanh để chạy thời gian thực trên GPU của laptop, thường chính xác hơn các mô hình nhẹ như SSD-MobileNet. Faster R-CNN chính xác nhưng hai giai đoạn nên chậm so với yêu cầu thời gian thực. Trong họ YOLO, cỡ lớn thường chính xác hơn nhưng chậm hơn; nhóm đặt mặc định \YoloModel\ ở kích thước ảnh \YoloImgsz\ và cho đổi model, kích thước ảnh, ngưỡng tin cậy ngay trên web. \todo{nhóm cho biết lý do chọn \YoloModel\ ở 960 làm mặc định (ngày 04/12)}\\
+    Theo dõi & ByteTrack~\cite{zhang-2022-bytetrack} & SORT; DeepSORT~\cite{wojke-2017-deepsort} & Ghép theo chuyển động và độ chồng lấn (IoU), không cần mạng trích đặc trưng ngoại hình nên gần như không tốn tài nguyên; giữ ID tốt hơn SORT nhờ ghép hai vòng, có xét cả hộp độ tin cậy thấp. DeepSORT giữ ID tốt hơn khi hai người giao nhau nhưng cần thêm mạng trích đặc trưng ngoại hình. Nhóm đã tích hợp DeepSORT làm lựa chọn thứ hai (chọn bằng cấu hình) nhưng chưa so sánh hai thuật toán trên clip của nhóm.\\
+    Nhận diện mặt & \FaceModel\ (ArcFace~\cite{deng-2019-arcface,deepinsight-insightface-zoo}) & OpenCV LBPH; dlib (gói face-recognition) & Chính xác nhất trong các phương án, giúp tránh nhận nhầm người lạ thành người quen; chạy bằng ONNX Runtime trên GPU nên tốc độ ở mức chấp nhận được.\\
+\end{longtable}
+\endgroup
+
+Nhóm chọn bộ ba \YoloModel, ByteTrack và InsightFace với kỳ vọng cân bằng được yêu cầu thời gian thực trên một máy đơn với độ chính xác đủ cho bài toán an ninh. Mức đáp ứng thực tế được kiểm tra theo các chỉ tiêu Q1, Q3 và Q5 ở \chapref{ch:kiem-thu-danh-gia}.

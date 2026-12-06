@@ -28,7 +28,7 @@ Không có `make`: `latexmk -outdir=build main.tex`. Trên Overleaf: chọn comp
 
 Quy ước:
 - Tên file/thư mục: chữ thường, không dấu, nối bằng gạch ngang.
-- Nhãn có tiền tố: `sec:ch04-...`, `fig:ch05-...`, `tab:ch06-...`, `eq:...`. Số thứ tự do LaTeX tự đánh; tham chiếu bằng `\secref \figref \tabref \eqnref \chapref \appref`, không gõ số tay.
+- Nhãn có tiền tố: `sec:ch04-...`, `fig:ch05-...`, `tab:ch06-...`, `eq:...`, `req:ch04-...` (yêu cầu, chỉ tiêu: đặt bằng `\reqcn{req:...}` trong ô STT, tham chiếu bằng `\reqref`). Số thứ tự do LaTeX tự đánh; tham chiếu bằng `\secref \figref \tabref \eqnref \chapref \appref`, không gõ số tay.
 - Chỗ chưa xong: `\placeholder{...}` (khung trống), `\todo{...}` (cần sửa), `\tbd{...}` (thiếu giá trị). Tìm bằng `grep -rn "placeholder\|todo{\|tbd{" chapters frontmatter`.
 - Số liệu trong báo cáo phải truy được về file trong `data/measurements/` hoặc một commit của sản phẩm.
 - Báo cáo không nêu số phiên bản sản phẩm; chỉ dùng ngày tháng khi cần.

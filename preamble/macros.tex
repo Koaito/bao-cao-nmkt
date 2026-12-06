@@ -12,6 +12,16 @@
 \newcommand{\eqnref}[1]{công thức~(\ref{#1})}
 \newcommand{\appref}[1]{Phụ lục~\ref{#1}}
 
+% ---- Yêu cầu có nhãn (Chương 4) ----
+% \reqcn{req:ch04-cn-xxx} đặt trong ô STT của bảng yêu cầu chức năng: tự đánh số 1, 2, 3... và gắn nhãn.
+% Tham chiếu: \reqref{req:ch04-cn-xxx}  ->  "yêu cầu 7". Nhãn bắt đầu bằng "req:".
+% (Số in TRƯỚC, \label đặt SAU: đặt \label trước thì số bị lệch xuống nửa dòng trong ô bảng p{}; không dùng \refstepcounter vì neo hyperref cũng gây lệch.)
+\newcounter{reqcn}
+\makeatletter
+\newcommand{\reqcn}[1]{\stepcounter{reqcn}\thereqcn\protected@edef\@currentlabel{\thereqcn}\label{#1}}
+\makeatother
+\newcommand{\reqref}[1]{yêu cầu~\ref{#1}}
+
 % ---- Tên tham số/hàm/tệp trong mã (đơn cách) ----
 \newcommand{\code}[1]{\texttt{\detokenize{#1}}}   % gõ thẳng \code{lost_s}, không cần \_
 
