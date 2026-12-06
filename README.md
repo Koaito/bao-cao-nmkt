@@ -1,6 +1,6 @@
 # Báo cáo Nhập môn kỹ thuật (AS1001), Nhóm 4: camera AI chống trộm
 
-Mã nguồn LaTeX của báo cáo. Nội dung chuyển dần từ bản draft Word (`source-draft/`) theo 6 giai đoạn; hiện ở **Giai đoạn 1** (khung xong, các chương còn `\placeholder`).
+Mã nguồn LaTeX của báo cáo. Nội dung chuyển dần từ bản draft Word (`source-draft/`) theo 6 giai đoạn; hiện ở **cuối Giai đoạn 2** (bố cục 8 chương + 3 phụ lục đã chốt, xem `notes/gd2-chot-muc-luc.md`; các chương còn `\placeholder`).
 
 ## Build
 Cần TeX Live (hoặc MiKTeX) có **XeLaTeX** và `latexmk`. Font ưu tiên Times New Roman; không có thì tự dùng TeX Gyre Termes.
@@ -24,7 +24,7 @@ Không có `make`: `latexmk -outdir=build main.tex`. Trên Overleaf: chọn comp
 | `figures/`, `tables/generated/` | Hình đã xuất theo chương; `generated/` do script sinh, **không sửa tay**. |
 | `data/measurements/` | Bản chụp CSV số đo + `MANIFEST.md` (nguồn, ngày, máy). |
 | `scripts/` | `gen_tables.py`, `gen_figures.py`, `check_refs.py`. |
-| `notes/` | Tài liệu làm việc, không vào báo cáo (tracker, kế hoạch hình, việc còn dở, bảng sự thật GĐ0). |
+| `notes/` | Tài liệu làm việc, không vào báo cáo: kế hoạch từng giai đoạn (`gd3-ke-hoach.md`), tracker, `thay-doi-so-voi-draft/` (đã đổi gì so với draft, mỗi chương một file), kế hoạch hình, việc còn dở, bảng sự thật GĐ0. |
 
 Quy ước:
 - Tên file/thư mục: chữ thường, không dấu, nối bằng gạch ngang.

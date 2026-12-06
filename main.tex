@@ -40,25 +40,33 @@
 \input{chapters/01-tong-quan/index}
 \input{chapters/02-co-so-ly-thuyet/index}
 \input{chapters/03-du-lieu/index}
-\input{chapters/04-khao-sat-thiet-ke/index}
-\input{chapters/05-trien-khai/index}
-\input{chapters/06-kiem-thu-danh-gia/index}
-\input{chapters/07-ket-luan/index}
+\input{chapters/04-khao-sat-yeu-cau/index}
+\input{chapters/05-thiet-ke/index}
+\input{chapters/06-trien-khai/index}
+\input{chapters/07-kiem-thu-danh-gia/index}
+\input{chapters/08-ket-luan/index}
 
 % ---------- Tài liệu tham khảo và phụ lục ----------
 % BibTeX báo lỗi khi tài liệu chưa có \cite nào. Vì vậy, cho tới khi chương đầu tiên có
 % trích dẫn (Giai đoạn 3), mục này chỉ là một placeholder. Khi đó: đổi thành \citationstrue
 % và XÓA nhánh \else.
 \newif\ifcitations
-\citationsfalse
+\citationstrue
 \ifcitations
-  \renewcommand\bibsection{\chapter*{\bibname}\addcontentsline{toc}{chapter}{\bibname}}
+\renewcommand\bibsection{\chapter*{\bibname}\addcontentsline{toc}{chapter}{\bibname}}
   \bibliographystyle{unsrtnat}
   \bibliography{bib/references}
-\else
-  \chapter*{\bibname}\addcontentsline{toc}{chapter}{\bibname}
-  \placeholder{Danh sách tài liệu tham khảo (Giai đoạn 3).}
 \fi
+% ===== TẠM (Giai đoạn 3): \nocite theo thứ tự trong draft để danh mục đã in được trước khi các chương có \cite.
+% Bỏ dần khi chương có \cite thật; xóa cả khối này khi hoàn tất Giai đoạn 3.
+% Cố ý không đưa vào: sultani-2018-anomaly, fette-2011-rfc6455, hacom-rapoo-c260, gearvn-rapoo-c260 (xem bib/references.bib).
+\nocite{hang-2026-toi-pham,ngan-2026-trom-cap,sggp-2026-camera-co-so,
+  redmon-2016-yolo,zhang-2022-bytetrack,deng-2019-arcface,
+  tplink-tapo-c320ws-specs,tplink-tapo-c320ws-vn,cellphones-tapo-c320ws,
+  ezviz-h8c-pro-2k,cellphones-ezviz,imou-ranger2-pro-datasheet,cellphones-imou-a52-pro,hacom-imou-a52-pro,
+  deepinsight-insightface-zoo,jocher-2023-ultralytics,wojke-2017-deepsort,deng-2020-retinaface,
+  ramirez-fastapi,sqlite-consortium-sqlite}
+% ===== HẾT KHỐI TẠM
 
 \appendixsetup
 \input{appendix/index}

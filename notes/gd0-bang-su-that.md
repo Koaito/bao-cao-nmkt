@@ -16,7 +16,7 @@ Quy ước: báo cáo coi bản trong zip là bản mới nhất, **không nêu 
 | Luật cảnh báo | Chỉ xét người lạ. Hai lý do báo động ở mọi chế độ: **vùng cấm** và **ở lại quá T giây** (T = 10, cooldown = 30 s). "Chưa rõ" quá 6 s thì xử như người lạ | |
 | Chế độ nghiêm ngặt | Công tắc tay (nhớ qua lần khởi động) + tùy chọn tự bật theo khung giờ (mặc định tắt). **Chỉ chụp ảnh**, không phải lý do báo động, không tính Q2/Q4 | Draft đang mô tả "Vắng nhà" và "ban đêm" như lý do báo động riêng |
 | Cảnh báo | Âm thanh ở máy chủ + ảnh bằng chứng + dòng log SQLite; xóa ảnh cũ sau 30 ngày | |
-| Web | FastAPI; xem live; vẽ vùng cấm; chỉnh tham số luật/AI; log cuộn ảo; đăng ký người quen; dashboard đo (CPU/RAM/GPU, Q2, Q4) | **Preset đã bỏ khỏi phạm vi**; draft còn nhắc 2 chỗ (dòng 739, 757) |
+| Web | FastAPI; xem live; vẽ vùng cấm; chỉnh tham số luật/AI; log cuộn ảo; đăng ký người quen. **Trang dashboard đo chưa có giao diện**: mới có API `/api/metrics/live` và `/api/metrics/quality` (đã sửa ở Giai đoạn 2) | **Preset đã bỏ khỏi phạm vi**; draft còn nhắc 2 chỗ (dòng 739, 757) |
 | Kiểm thử tự động | Khoảng 900 test (905 đạt, 5 bỏ qua ở môi trường thử), có test giao diện bằng Chromium thật | Chưa chạy lại trên máy demo; **phải chạy lại và ghi con số thật** |
 
 ## 2. Định nghĩa Q1–Q5 (nguồn: Excel, sheet "Phạm vi và quy tắc", mục E)

@@ -1,46 +1,51 @@
 # Theo dõi chuyển nội dung (Giai đoạn 3)
 
 Trạng thái: `chưa chuyển` → `đã chuyển` → `đã đối chiếu code` · phụ: `còn nghi ngờ`, `chờ số liệu`.
+Hành động: GIỮ (sửa nhẹ) · VIẾT LẠI · MỚI · GỘP · CHỜ SỐ LIỆU. Bố cục **đã chốt ở Giai đoạn 2** (xem `gd2-chot-muc-luc.md`).
 
-| Chương | File | Mục | Trạng thái | Ghi chú |
-|---|---|---|---|---|
-| 01-tong-quan | dat-van-de.tex | Đặt vấn đề | chưa chuyển | 1 placeholder |
-| 01-tong-quan | ly-do-chon-de-tai.tex | Lý do chọn đề tài | chưa chuyển | 1 placeholder |
-| 01-tong-quan | muc-tieu.tex | Mục tiêu thực hiện đề tài | chưa chuyển | 2 placeholder |
-| 02-co-so-ly-thuyet | bytetrack.tex | Theo dõi đối tượng bằng ByteTrack | chưa chuyển | 4 placeholder |
-| 02-co-so-ly-thuyet | chi-tieu-danh-gia.tex | Chỉ tiêu đánh giá | chưa chuyển | 2 placeholder |
-| 02-co-so-ly-thuyet | fastapi-web.tex | FastAPI và giao diện web | chưa chuyển | 1 placeholder |
-| 02-co-so-ly-thuyet | ly-do-chon-cong-nghe.tex | Lý do lựa chọn công nghệ | chưa chuyển | 1 placeholder |
-| 02-co-so-ly-thuyet | nhan-mat.tex | Nhận diện khuôn mặt bằng InsightFace và ArcFace | chưa chuyển | 4 placeholder |
-| 02-co-so-ly-thuyet | sqlite.tex | Lưu trữ sự kiện bằng SQLite | chưa chuyển | 1 placeholder |
-| 02-co-so-ly-thuyet | vung-cam-luat.tex | Xét vùng cấm và luật cảnh báo | chưa chuyển | 3 placeholder |
-| 02-co-so-ly-thuyet | yolo.tex | Phát hiện người bằng YOLO | chưa chuyển | 3 placeholder |
-| 03-du-lieu | thu-thap.tex | Phương pháp thu thập dữ liệu | chưa chuyển | 3 placeholder |
-| 03-du-lieu | xu-ly.tex | Xử lý dữ liệu | chưa chuyển | 2 placeholder |
-| 04-khao-sat-thiet-ke | de-xuat-phuong-an.tex | Đề xuất phương án và lựa chọn giải pháp | chưa chuyển | 1 placeholder |
-| 04-khao-sat-thiet-ke | giao-dien-web.tex | Thiết kế giao diện website | chưa chuyển | 4 placeholder |
-| 04-khao-sat-thiet-ke | khao-sat-san-pham.tex | Khảo sát các sản phẩm camera chống trộm hiện có | chưa chuyển | 1 placeholder |
-| 04-khao-sat-thiet-ke | kien-truc.tex | Sơ đồ kiến trúc tổng thể | chưa chuyển | 1 placeholder |
-| 04-khao-sat-thiet-ke | quy-trinh-canh-bao.tex | Thiết kế quy trình xử lý và cảnh báo | chưa chuyển | 4 placeholder |
-| 04-khao-sat-thiet-ke | so-sanh-giai-phap.tex | So sánh và đánh giá các giải pháp trên thị trường | chưa chuyển | 1 placeholder |
-| 04-khao-sat-thiet-ke | yeu-cau-chuc-nang.tex | Yêu cầu chức năng của hệ thống | chưa chuyển | 1 placeholder |
-| 04-khao-sat-thiet-ke | yeu-cau-ky-thuat.tex | Yêu cầu kỹ thuật của hệ thống | chưa chuyển | 2 placeholder |
-| 05-trien-khai | camera.tex | Xây dựng module thu nhận hình ảnh từ camera | chưa chuyển | 1 placeholder |
-| 05-trien-khai | canh-bao-luu-tru.tex | Xây dựng module cảnh báo và lưu trữ sự kiện | chưa chuyển | 1 placeholder |
-| 05-trien-khai | giao-dien.tex | Xây dựng giao diện website giám sát | chưa chuyển | 1 placeholder |
-| 05-trien-khai | luat.tex | Xây dựng module xử lý luật và điều kiện cảnh báo | chưa chuyển | 1 placeholder |
-| 05-trien-khai | moi-truong.tex | Môi trường và công cụ phát triển | chưa chuyển | 1 placeholder |
-| 05-trien-khai | nhan-mat.tex | Xây dựng module nhận diện khuôn mặt | chưa chuyển | 1 placeholder |
-| 05-trien-khai | theo-doi.tex | Xây dựng module theo dõi đối tượng | chưa chuyển | 1 placeholder |
-| 05-trien-khai | tich-hop.tex | Tích hợp và hoàn thiện hệ thống | chưa chuyển | 1 placeholder |
-| 05-trien-khai | yolo.tex | Xây dựng module phát hiện người bằng YOLO | chưa chuyển | 1 placeholder |
-| 06-kiem-thu-danh-gia | do-chinh-xac.tex | Đánh giá độ chính xác và khả năng cảnh báo | chưa chuyển | 3 placeholder |
-| 06-kiem-thu-danh-gia | han-che.tex | Những hạn chế còn tồn tại | chưa chuyển | 1 placeholder |
-| 06-kiem-thu-danh-gia | hieu-nang.tex | Đánh giá hiệu năng hệ thống | chưa chuyển | 1 placeholder |
-| 06-kiem-thu-danh-gia | ket-qua-chuc-nang.tex | Kết quả kiểm thử từng chức năng | chưa chuyển | 1 placeholder |
-| 06-kiem-thu-danh-gia | muc-tieu-moi-truong.tex | Mục tiêu và môi trường kiểm thử | chưa chuyển | 1 placeholder |
-| 06-kiem-thu-danh-gia | truong-hop.tex | Xây dựng các trường hợp kiểm thử | chưa chuyển | 1 placeholder |
-| 07-ket-luan | ket-luan.tex | Kết luận | chưa chuyển | 2 placeholder |
-| 07-ket-luan | uu-nhuoc-diem.tex | Ưu điểm và nhược điểm sản phẩm | chưa chuyển | 2 placeholder |
-
-Bố cục mục là bản khởi điểm theo draft; sẽ chốt ở Giai đoạn 2.
+| Chương | File | Hành động | Nguồn trong draft | Trạng thái | Ghi chú |
+|---|---|---|---|---|---|
+| 01-tong-quan | dat-van-de.tex | GIỮ | 1.1 | chưa chuyển | Dẫn \secref sang mục khảo sát (Chương 4) |
+| 01-tong-quan | ly-do-chon-de-tai.tex | GIỮ | 1.2 | chưa chuyển | Kiểm lại nguồn [1]-[3]; bỏ chữ "huấn luyện" |
+| 01-tong-quan | muc-tieu.tex | VIẾT LẠI | 1.3 | chưa chuyển | Bỏ "3 tiếng", "theo khung giờ", "khoảng 3 ngày"; Mức 3 chuyển sang hướng phát triển |
+| 01-tong-quan | pham-vi-khai-niem.tex | MỚI | (không có) | chưa chuyển | Excel mục B, C; notes/gd0 mục 4 |
+| 01-tong-quan | bo-cuc.tex | MỚI | (không có) | chưa chuyển | Viết sau cùng |
+| 02-co-so-ly-thuyet | yolo.tex | GIỮ | 2.1 | chưa chuyển | Tên model YOLO11m; thay tài liệu [17] |
+| 02-co-so-ly-thuyet | theo-doi.tex | GIỮ | 2.2 | chưa chuyển | DeepSORT chỉ nhắc ngắn |
+| 02-co-so-ly-thuyet | nhan-mat.tex | GIỮ | 2.3 | chưa chuyển | Ngưỡng 0,45; phần bỏ phiếu chỉ nêu nguyên lý |
+| 02-co-so-ly-thuyet | vung-cam.tex | GIỮ | 2.4.1-2.4.2 | chưa chuyển | Bỏ 2.4.3 (luật cảnh báo) chuyển sang Chương 5 |
+| 02-co-so-ly-thuyet | luu-tru-truyen.tex | GỘP | 2.5 + 2.6 | chưa chuyển | Không dùng WebSocket; xử lý tài liệu [20] |
+| 02-co-so-ly-thuyet | dai-luong-danh-gia.tex | GIỮ | 2.7 | chưa chuyển | Bỏ câu "tập huấn luyện"; Q1-Q5 định nghĩa ở Chương 4 |
+| 03-du-lieu | anh-nguoi-quen.tex | VIẾT LẠI | 3.1.3 | chưa chuyển | 3 người, 8 ảnh mỗi người; không đưa ảnh vào repo |
+| 03-du-lieu | video-kich-ban.tex | CHỜ SỐ LIỆU | 3.1.1-3.1.2, 3.2.1 | chờ số liệu | Video mạng chỉ để làm quen, không dùng để đo; clip nhóm quay tuần 07-13/12, đã có 1 nhóm đồng ý |
+| 03-du-lieu | so-do-van-hanh.tex | MỚI | (không có) | chưa chuyển | data/metrics, data/bench, tools/*, /api/events/summary |
+| 03-du-lieu | rieng-tu.tex | MỚI | (không có) | chưa chuyển | Excel mục H |
+| 04-khao-sat-yeu-cau | khao-sat-san-pham.tex | GIỮ | 4.1 | chưa chuyển | Kiểm lại thông số và giá (15/11/2026) với nguồn [8]-[15] |
+| 04-khao-sat-yeu-cau | so-sanh-giai-phap.tex | GIỮ | 4.2 | chưa chuyển | Cột hệ thống của nhóm: YOLO11m; chi phí 450.000 đồng cần chốt |
+| 04-khao-sat-yeu-cau | de-xuat-phuong-an.tex | GỘP | 4.3 + 2.8 | chưa chuyển | Bảng lý do: YOLO11m; phương án thay thế chỉ so đặc tính, trừ n/s/m đã đo tốc độ |
+| 04-khao-sat-yeu-cau | yeu-cau-chuc-nang.tex | GIỮ | 4.4 | chưa chuyển | Sửa #7 (nghiêm ngặt = chụp ảnh), #15 (bỏ chế độ demo) |
+| 04-khao-sat-yeu-cau | yeu-cau-ky-thuat.tex | GIỮ | 4.5 | chưa chuyển | Sửa NextJS; Python 3.12-3.14, máy demo 3.14 |
+| 04-khao-sat-yeu-cau | chi-tieu-danh-gia.tex | MỚI | (không có) | chưa chuyển | Excel mục E; Q5 = so n/s/m theo imgsz |
+| 05-thiet-ke | kien-truc.tex | VIẾT LẠI | 4.6 | chưa chuyển | docs/brain/luong-chay.md, thanh-phan/*; MJPEG + REST; vẽ lại sơ đồ |
+| 05-thiet-ke | quy-trinh-canh-bao.tex | VIẾT LẠI | 4.7 + 2.4.3 | chưa chuyển | Luật chỉ còn vùng cấm + ở lại quá T; nghiêm ngặt = chụp ảnh |
+| 05-thiet-ke | giao-dien-web.tex | GIỮ | 4.8 | chưa chuyển | Thêm nút Chế độ nghiêm ngặt, thẻ Người quen; ảnh chụp web thật |
+| 06-trien-khai | moi-truong.tex | VIẾT LẠI | 5.1 | chưa chuyển | constraints.txt, check_env.py; Python máy demo 3.14 |
+| 06-trien-khai | camera.tex | VIẾT LẠI | 5.2 | chưa chuyển | app/capture.py |
+| 06-trien-khai | yolo.tex | VIẾT LẠI | 5.3 | chưa chuyển | app/detector.py; docs/notes/S2.md |
+| 06-trien-khai | theo-doi.tex | VIẾT LẠI | 5.4 | chưa chuyển | app/tracker.py; lost_s 1,5, match_thresh 0,6, new_thresh 0,5 |
+| 06-trien-khai | nhan-mat.tex | VIẾT LẠI | 5.5 | chưa chuyển | app/faces.py, naming.py, known.py; recheck_s 3 |
+| 06-trien-khai | luat.tex | VIẾT LẠI | 5.6 | chưa chuyển | app/rules.py, rules_store.py |
+| 06-trien-khai | canh-bao-luu-tru.tex | VIẾT LẠI | 5.7 | chưa chuyển | app/alerting.py, events.py, retention.py; 1 bảng events 19 cột |
+| 06-trien-khai | may-chu-web.tex | VIẾT LẠI | 5.8 + 5.9 | chưa chuyển | app/server.py, faces_api.py, web/; không WebSocket, không preset |
+| 06-trien-khai | cong-cu-do.tex | MỚI | (không có) | chưa chuyển | app/metrics.py, sysmon.py, quality.py, signals.py; trang /dashboard chưa có giao diện |
+| 06-trien-khai | tich-hop-kiem-thu.tex | VIẾT LẠI | 5.9 | chưa chuyển | Chạy lại pytest trên máy demo rồi ghi số |
+| 07-kiem-thu-danh-gia | muc-tieu-moi-truong.tex | GIỮ | 6.1 | chưa chuyển | Webcam Rapoo C260 (xác nhận); Python 3.14; trỏ về Chương 4 bằng \ref |
+| 07-kiem-thu-danh-gia | truong-hop.tex | GIỮ | 6.2 | chưa chuyển | Dòng "Vắng nhà" -> chế độ nghiêm ngặt (chụp ảnh); thêm kịch bản kế thừa ID |
+| 07-kiem-thu-danh-gia | ket-qua-chuc-nang.tex | GIỮ | 6.3 | chưa chuyển | 21,8 ms = YOLOv8s@640; ngưỡng 0,45; bỏ số phiên bản; thêm dòng "Kiểm thử sau sửa" |
+| 07-kiem-thu-danh-gia | hieu-nang.tex | CHỜ SỐ LIỆU | 6.4 | chờ số liệu | Q1 và Q5; đo 2 điều kiện (sạch và bình thường); bảng theo (model, imgsz) |
+| 07-kiem-thu-danh-gia | do-chinh-xac.tex | CHỜ SỐ LIỆU | 6.5 | chờ số liệu | Q2, Q3, Q4; số theo dõi cũ đo trước khi hạ lost_s |
+| 07-kiem-thu-danh-gia | tong-hop-chi-tieu.tex | MỚI | (không có) | chưa chuyển | Một bảng: chỉ tiêu, mục tiêu, số đo, đạt/chưa kiểm |
+| 07-kiem-thu-danh-gia | han-che.tex | VIẾT LẠI | 6.6 | chưa chuyển | Chỉ hạn chế của việc đo; nhược điểm sản phẩm ở Chương 8 |
+| 08-ket-luan | uu-nhuoc-diem.tex | GIỮ | 7.1 | chưa chuyển | Bỏ "chạy 3 tiếng"; số FPS lấy từ Q1 thật |
+| 08-ket-luan | ket-luan.tex | GIỮ | 7.2.1 | chưa chuyển | Mức 1-2 đối chiếu kết quả đo; Mức 3 ghi không thực hiện |
+| 08-ket-luan | huong-phat-trien.tex | VIẾT LẠI | 7.2.2 | chưa chuyển | docs/IDEAS.md + mục "Không làm" của Excel |
