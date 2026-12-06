@@ -24,7 +24,8 @@
 \newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
 
 % Hình: mặc định căn giữa
-\AtBeginEnvironment{figure}{\centering}
+% căn giữa mọi hình/bảng nổi (\@floatboxreset chạy ngay trong hộp nổi; \AtBeginEnvironment{figure} không tác dụng vì chạy trước hộp)
+\makeatletter\g@addto@macro\@floatboxreset{\centering}\makeatother
 \graphicspath{{figures/}{figures/generated/}}
 
 % ---- Ảnh chụp màn hình và nguồn hình ----
