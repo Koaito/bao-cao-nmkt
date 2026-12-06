@@ -5,10 +5,10 @@ Hành động: GIỮ (sửa nhẹ) · VIẾT LẠI · MỚI · GỘP · CHỜ S�
 
 | Chương | File | Hành động | Nguồn trong draft | Trạng thái | Ghi chú |
 |---|---|---|---|---|---|
-| 01-tong-quan | dat-van-de.tex | GIỮ | 1.1 | chưa chuyển | Dẫn \secref sang mục khảo sát (Chương 4) |
-| 01-tong-quan | ly-do-chon-de-tai.tex | GIỮ | 1.2 | chưa chuyển | Kiểm lại nguồn [1]-[3]; bỏ chữ "huấn luyện" |
-| 01-tong-quan | muc-tieu.tex | VIẾT LẠI | 1.3 | chưa chuyển | Bỏ "3 tiếng", "theo khung giờ", "khoảng 3 ngày"; Mức 3 chuyển sang hướng phát triển |
-| 01-tong-quan | pham-vi-khai-niem.tex | MỚI | (không có) | chưa chuyển | Excel mục B, C; notes/gd0 mục 4 |
+| 01-tong-quan | dat-van-de.tex | GIỮ | 1.1 | đã chuyển | Dẫn \secref/\tabref sang mục 4.1 và Bảng so sánh; bỏ câu về giá camera có nhận mặt (không có nguồn) |
+| 01-tong-quan | ly-do-chon-de-tai.tex | GIỮ | 1.2 | đã chuyển | Đã mở lại trang gốc [1]–[3] (06/12): số liệu và ngày khớp; bỏ "huấn luyện"; bỏ câu "chưa được thực hiện ở các camera AI trên thị trường" (quá rộng) |
+| 01-tong-quan | muc-tieu.tex | VIẾT LẠI | 1.3 | đã chuyển; còn nghi ngờ (luật ở lại thuộc Mức 1 nhưng cần ID theo dõi) | Hai mức, gắn Q1/Q2/Q5 với Mức 1 và Q3/Q4 với Mức 2; không còn "3 tiếng", "theo khung giờ", "3 ngày", Mức 3 |
+| 01-tong-quan | pham-vi-khai-niem.tex | MỚI | (không có) | đã chuyển | Bảng 1.1 (làm / không làm) và Bảng 1.2 (người quen, người lạ, người qua đường, kẻ đột nhập); nguồn Excel mục B, C, `docs/brain/tu-dien.md`, `quyet-dinh/khong-fine-tune-yolo.md` |
 | 01-tong-quan | bo-cuc.tex | MỚI | (không có) | chưa chuyển | Viết sau cùng |
 | 02-co-so-ly-thuyet | yolo.tex | GIỮ | 2.1 | chưa chuyển | Tên model YOLO11m; thay tài liệu [17] |
 | 02-co-so-ly-thuyet | theo-doi.tex | GIỮ | 2.2 | chưa chuyển | DeepSORT chỉ nhắc ngắn |

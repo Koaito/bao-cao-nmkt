@@ -37,8 +37,8 @@ File này là nguồn duy nhất cho "đang làm tới đâu" của Giai đoạn
 - Xong khi: Q1–Q5 và các yêu cầu có nhãn; bảng tự đánh số.
 
 ### Bước 2. Chương 1: Tổng quan (trừ mục "Bố cục")
-- [ ] **2a** (nhỏ): đặt vấn đề; lý do chọn đề tài (kiểm lại nguồn [1]–[3]: số liệu, ngày; bỏ chữ "huấn luyện").
-- [ ] **2b** (vừa): mục tiêu viết lại bám Q1–Q5 (bỏ "3 tiếng", "theo khung giờ", "khoảng 3 ngày"; Mức 3 chuyển sang hướng phát triển); phạm vi và khái niệm (mục mới).
+- [x] **2a** (nhỏ; **xong 06/12/2026**): đặt vấn đề; lý do chọn đề tài (kiểm lại nguồn [1]–[3]: số liệu, ngày; bỏ chữ "huấn luyện").
+- [x] **2b** (vừa; **xong 06/12/2026**: hai mức, Mức 1 gắn Q1/Q2/Q5, Mức 2 gắn Q3/Q4; Bảng 1.1 phạm vi, Bảng 1.2 khái niệm): mục tiêu viết lại bám Q1–Q5 (bỏ "3 tiếng", "theo khung giờ", "khoảng 3 ngày"; Mức 3 chuyển sang hướng phát triển); phạm vi và khái niệm (mục mới).
 - Xong khi: không còn "3 tiếng" hay Mức 3 trong chương.
 
 ### Bước 3. Chương 2: Cơ sở lý thuyết

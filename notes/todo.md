@@ -9,7 +9,9 @@
 - [x] Nhóm đồng ý đổi #13, #14 sang Mức 2 (06/12).
 - [ ] MSSV còn thiếu, vai trò và nhiệm vụ từng thành viên (`frontmatter/members.tex`).
 - [x] Chi phí 450.000 đồng = giá webcam; hệ thống chỉ gồm laptop có sẵn và webcam (nhóm xác nhận 06/12).
-- [ ] Sửa Excel (làm sau, nhóm tập trung viết báo cáo trước): Q5 bỏ fine-tune → so n/s/m theo imgsz; hàng Web ở mục B bỏ "preset"; hạn nộp 12/12 → 20/12.
+- [ ] Sửa Excel (làm sau, nhóm tập trung viết báo cáo trước): Q5 bỏ fine-tune → so n/s/m theo imgsz; hàng Web ở mục B bỏ "preset"; hàng Fine-tune ở mục B chỉ còn "không làm (Cổng 1 = không đi, 28/11)"; hạn nộp 12/12 → 20/12.
+- [ ] **Luật ở lại quá T đang ở Mức 1 nhưng cần ID theo dõi (Mức 2)**: giữ như Bảng 4.3 hay chuyển sang Mức 2? Nhóm quyết (mục 1.3.2 và Bảng 4.3 phải khớp).
+- [ ] Khi xong dashboard: thêm dòng dashboard vào Bảng 1.1 (hàng Web) và Bảng 4.3.
 - [ ] Quay clip kiểm thử trong tuần 07–13/12 (đã có 1 nhóm đồng ý); lập bảng clip: mã kịch bản, nguồn, người quay, người đồng ý (`data/measurements/MANIFEST.md`).
 
 ## Số đo cần có cho Chương 7 (sau khi có clip)

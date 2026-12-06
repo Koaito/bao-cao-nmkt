@@ -2,8 +2,62 @@
 
 \subsection{Phạm vi thực hiện}
 
-\placeholder{Chuyển từ bản draft (Giai đoạn 3).}
+Sản phẩm chạy trên một laptop với một webcam USB cố định, mọi xử lý đều ở máy cục bộ và không cần Internet khi trình diễn. Đây là bài tập lớn của học phần, không triển khai cho người dùng thật. \tabref{tab:ch01-pham-vi} tóm tắt những gì nhóm thực hiện và những gì không thực hiện; phần không thực hiện được ghi ở \secref{sec:ch08-huong-phat-trien} như hướng phát triển.
+
+\begingroup
+\small
+\begin{longtable}{@{}L{2.4cm}L{6.6cm}L{6.0cm}@{}}
+  \caption{Phạm vi của sản phẩm}\label{tab:ch01-pham-vi}\\
+  \toprule
+  \textbf{Hạng mục} & \textbf{Nhóm thực hiện} & \textbf{Không thực hiện}\\
+  \midrule
+  \endfirsthead
+  \toprule
+  \textbf{Hạng mục} & \textbf{Nhóm thực hiện} & \textbf{Không thực hiện}\\
+  \midrule
+  \endhead
+  \midrule
+  \multicolumn{3}{r}{\footnotesize\textit{(còn tiếp ở trang sau)}}\\
+  \endfoot
+  \bottomrule
+  \endlastfoot
+  Camera & Webcam USB (\Webcam) cắm vào laptop; nguồn video khai báo trong cấu hình & Camera mạng qua RTSP: chỉ đổi cấu hình khi muốn thử, không làm trong đề tài\\
+  Phát hiện và theo dõi & YOLO (mặc định \YoloModel; so sánh các cỡ n, s, m), ByteTrack; DeepSORT là lựa chọn thứ hai & Nhận biết hành vi (leo trèo, lảng vảng bằng tư thế); tinh chỉnh (fine-tune) model phát hiện người\\
+  Nhận diện mặt & InsightFace; ảnh người quen lấy từ thư mục hoặc đăng ký trên web & Tinh chỉnh model nhận diện mặt; đoán “kẻ trộm” từ ngoại hình\\
+  Luật và cảnh báo & Vùng cấm, ở lại quá T giây, chế độ nghiêm ngặt (chụp ảnh); âm thanh, ảnh bằng chứng và dòng log & Gửi tin nhắn hoặc thông báo ra ngoài máy\\
+  Web & Xem hình trực tiếp, vẽ vùng cấm, chỉnh tham số, danh sách sự kiện cuộn được, đánh giá cảnh báo thật hoặc giả, đăng ký người quen & Đăng nhập và phân quyền; truy cập từ ngoài máy\\
+  Khác & Một laptop, một camera & Nhiều camera đồng bộ; chạy trên đám mây hoặc ứng dụng điện thoại; chạy ban đêm không có hồng ngoại (chỉ ghi là giới hạn)\\
+\end{longtable}
+\endgroup
+
+Về tinh chỉnh model phát hiện người, nhóm đã cân nhắc nhưng quyết định không làm vì việc này khó và nhóm chưa có clip gán nhãn để đánh giá. Nhóm chọn cách so sánh các model gốc cỡ n, s, m ở nhiều kích thước ảnh đầu vào (\qref{req:ch04-q5}). Về dữ liệu hình ảnh, nhóm chỉ thu hình của người đồng ý và lưu cục bộ, không đưa ảnh khuôn mặt lên nơi công khai (\secref{sec:ch03-rieng-tu}).
 
 \subsection{Người quen, người lạ, người qua đường và kẻ đột nhập}
 
-\placeholder{Chuyển từ bản draft (Giai đoạn 3).}
+Báo cáo dùng bốn khái niệm sau xuyên suốt. Điều quan trọng là “kẻ đột nhập” không phải một lớp mà hệ thống nhận diện bằng ngoại hình, mà là một sự kiện: một người lạ vi phạm ít nhất một luật. \tabref{tab:ch01-khai-niem} nêu cách hệ thống xác định từng loại và hành động tương ứng.
+
+\begingroup
+\small
+\begin{longtable}{@{}L{2.4cm}L{7.0cm}L{5.6cm}@{}}
+  \caption{Người quen, người lạ, người qua đường và kẻ đột nhập}\label{tab:ch01-khai-niem}\\
+  \toprule
+  \textbf{Khái niệm} & \textbf{Hệ thống xác định bằng cách nào} & \textbf{Hành động của hệ thống}\\
+  \midrule
+  \endfirsthead
+  \toprule
+  \textbf{Khái niệm} & \textbf{Hệ thống xác định bằng cách nào} & \textbf{Hành động của hệ thống}\\
+  \midrule
+  \endhead
+  \midrule
+  \multicolumn{3}{r}{\footnotesize\textit{(còn tiếp ở trang sau)}}\\
+  \endfoot
+  \bottomrule
+  \endlastfoot
+  Người quen (chủ nhà, người thân) & Khuôn mặt khớp ảnh đã đăng ký, với ngưỡng độ giống \FaceThreshold & Không báo động; ghi log\\
+  Người lạ & Có người nhưng mặt không khớp ai; hoặc chưa rõ là ai quá \PendingSec\ giây thì được xử lý như người lạ & Theo dõi và áp dụng các luật cảnh báo\\
+  Người qua đường & Người lạ ở ngoài vùng cấm và không ở lại lâu (dưới \DwellSec\ giây) & Chỉ ghi log, không báo động\\
+  Kẻ đột nhập & Không phải một lớp nhận diện; là người lạ có chân trong vùng cấm hoặc có mặt liên tục từ \DwellSec\ giây trở lên & Báo động: âm thanh, ảnh bằng chứng và dòng log\\
+\end{longtable}
+\endgroup
+
+Một người chưa đủ bằng chứng để kết luận được xếp vào trạng thái “chưa rõ”, chưa phải người lạ cho đến khi quá \PendingSec\ giây. Người quen không bao giờ bị cảnh báo, kể cả khi ở trong vùng cấm hoặc ở lại lâu. Chế độ nghiêm ngặt chỉ chụp thêm ảnh người lạ, không tạo thêm lý do báo động (\reqref{req:ch04-cn-nghiem-ngat}). Cách hệ thống nhận diện và áp dụng luật được trình bày chi tiết ở \chapref{ch:thiet-ke}.

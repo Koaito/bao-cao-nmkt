@@ -1,3 +1,13 @@
 \section{Lý do chọn đề tài}\label{sec:ch01-ly-do-chon-de-tai}
 
-\placeholder{Chuyển từ bản draft (Giai đoạn 3).}
+Trộm cắp tài sản là vấn đề xã hội kéo dài, kể cả khi tình hình an ninh chung được cải thiện. Theo đánh giá tại Hội nghị Đảng ủy Công an Trung ương quý III/2026, tội phạm về trật tự xã hội trong chín tháng đầu năm 2026 đã giảm \qty{12,09}{\percent}~\cite{hang-2026-toi-pham}. Tuy nhiên, số liệu này là con số chung của cả nhóm tội phạm về trật tự xã hội, chưa tách riêng các vụ trộm nhỏ lẻ vẫn được báo chí ghi nhận liên tục. Chẳng hạn, theo Báo Đại biểu Nhân dân (14/01/2026), ngày 30/12/2025 công an phường Thành Vinh đã bắt ba đối tượng trộm cắp và thu giữ hai xe máy; ngày 18/12/2025, hai thiếu niên khác cạy két sắt lấy tiền công đức của một ngôi đền~\cite{ngan-2026-trom-cap}.
+
+Những vụ trộm nhỏ lẻ thường lợi dụng đêm tối, nơi vắng người và lúc chủ tài sản sơ hở~\cite{ngan-2026-trom-cap}. Qua đó, nhóm nhận thấy việc nâng cao khả năng tự giám sát và phát hiện sớm là rất cần thiết. Theo Báo Sài Gòn Giải Phóng (27/07/2026), hình ảnh từ camera trước nhà đã giúp công an phường Bình Tân bắt người trộm một con chó nặng \qty{38}{kg} vào tháng 3/2026, và công an xã Hóc Môn lắp thêm \num{39} camera AI, nâng tổng số lên \num{154}~\cite{sggp-2026-camera-co-so}. Tuy nhiên, các camera thường được dùng để ghi hình và truy vết sau khi sự việc đã xảy ra. Trong ba camera thương mại mà nhóm khảo sát ở \secref{sec:ch04-so-sanh-giai-phap}, tài liệu của hãng không nêu việc cảnh báo trộm đúng lúc và đúng người, tức là phân biệt người quen với người lạ.
+
+Từ bối cảnh đó, nhóm chọn đề tài “\ReportTitle” với các lý do sau:
+
+\noindent\textbf{Tính thực tiễn.} Với mục tiêu báo động kịp thời cho chủ sở hữu về nhà ở và tài sản, nhu cầu về camera AI là cần thiết. Ngoài ra, cảnh báo dựa trên chuyển động của một số loại camera thường mang đến nhiều báo động giả gây phiền cho người dùng. Một hệ thống camera AI phân biệt được người quen và người lạ, và chỉ báo động khi người lạ vi phạm luật (vào vùng cấm hoặc ở lại quá lâu), có thể cải thiện tình trạng này.
+
+\noindent\textbf{Tính mới, sáng tạo.} Nhóm không tự tạo ra mô hình mới mà ghép các mô hình có sẵn (YOLO để phát hiện người, ByteTrack để theo dõi, InsightFace để nhận diện người quen) cùng luật cảnh báo do nhóm tự xây dựng thành một hệ thống chạy được từ đầu đến cuối trên laptop thông thường.
+
+\noindent\textbf{Tính khả thi.} Đề tài được chia thành hai mức ưu tiên (\secref{sec:ch01-muc-tieu}); Mức 1 là phần lõi, nên dù chưa làm hết Mức 2 thì sản phẩm vẫn chạy được ở mức cơ bản. Chi phí thấp vì hệ thống chạy trên laptop có sẵn, chỉ cần thêm webcam giá \WebcamCost, thấp hơn giá ba camera thương mại đã khảo sát (từ \num{720000} đến \num{920000} đồng).

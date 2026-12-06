@@ -2,8 +2,15 @@
 
 \subsection{Mục tiêu chung}
 
-\placeholder{Chuyển từ bản draft (Giai đoạn 3).}
+Nhóm đặt mục tiêu xây dựng một hệ thống camera chống trộm chạy hoàn toàn trên một laptop với webcam USB, không cần Internet. Hệ thống phát hiện và theo dõi người, nhận diện được người quen; khi một người lạ vi phạm luật, hệ thống phát âm thanh cảnh báo ngay, lưu ảnh bằng chứng, ghi sự kiện và hiển thị trên giao diện web để chủ sở hữu xem.
 
 \subsection{Mục tiêu cụ thể}
 
-\placeholder{Chuyển từ bản draft (Giai đoạn 3).}
+Nhóm xác định mục tiêu cụ thể theo hai mức ưu tiên. Các yêu cầu chức năng tương ứng được liệt kê ở \tabref{tab:ch04-yeu-cau-chuc-nang}; mỗi mức gắn với các chỉ tiêu đo ở \secref{sec:ch04-chi-tieu-danh-gia} để mức đạt được tính bằng số đo thay vì nhận xét chung.
+
+\begin{itemize}
+  \item \textbf{Mức 1 (phần lõi):} đọc hình trực tiếp từ webcam và tự nối lại khi mất tín hiệu; phát hiện người; áp dụng được luật vùng cấm và luật ở lại quá \DwellSec\ giây; phát âm thanh cảnh báo ngay kèm ảnh bằng chứng; lưu nhật ký sự kiện; có chế độ nghiêm ngặt để chụp ảnh người lạ. Mức này được đánh giá bằng \qref{req:ch04-q1} (tốc độ xử lý, mục tiêu \QOneTarget), \qref{req:ch04-q2} (độ trễ cảnh báo, mục tiêu \QTwoTarget) và \qref{req:ch04-q5} (so sánh các cấu hình phát hiện người).
+  \item \textbf{Mức 2:} theo dõi người bằng ID ổn định; phân biệt người quen và người lạ để giảm báo động giả; xây dựng giao diện web để xem hình trực tiếp, xem và đánh giá danh sách sự kiện, chỉnh tham số, vẽ vùng cấm và đăng ký người quen. Mức này được đánh giá bằng \qref{req:ch04-q3} (nhận đúng người quen và nhận nhầm người lạ, mục tiêu \QThreeTarget) và \qref{req:ch04-q4} (báo động giả, mục tiêu \QFourTarget).
+\end{itemize}
+
+Các nội dung nâng cao hơn, như tinh chỉnh (fine-tune) model phát hiện người, nhận biết hành vi, cải thiện khả năng chạy ban đêm và đổi góc máy, không nằm trong mục tiêu của báo cáo này. Nhóm ghi chúng ở \secref{sec:ch01-pham-vi-khai-niem} và \secref{sec:ch08-huong-phat-trien}.
