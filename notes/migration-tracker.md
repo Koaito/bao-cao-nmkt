@@ -20,8 +20,8 @@ Hành động: GIỮ (sửa nhẹ) · VIẾT LẠI · MỚI · GỘP · CHỜ S�
 | 03-du-lieu | video-kich-ban.tex | CHỜ SỐ LIỆU | 3.1.1-3.1.2, 3.2.1 | chờ số liệu | Video mạng chỉ để làm quen, không dùng để đo; clip nhóm quay tuần 07-13/12, đã có 1 nhóm đồng ý |
 | 03-du-lieu | so-do-van-hanh.tex | MỚI | (không có) | chưa chuyển | data/metrics, data/bench, tools/*, /api/events/summary |
 | 03-du-lieu | rieng-tu.tex | MỚI | (không có) | chưa chuyển | Excel mục H |
-| 04-khao-sat-yeu-cau | khao-sat-san-pham.tex | GIỮ | 4.1 | đã chuyển; còn nghi ngờ | Thông số khớp trang hãng (06/12). Giá 15/11 chưa kiểm lại được, 670.000 của Imou có thể là giá mẫu thường. Hình ba camera đang `\placeholder` |
-| 04-khao-sat-yeu-cau | so-sanh-giai-phap.tex | GIỮ | 4.2 | đã đối chiếu code; còn nghi ngờ | Cột nhóm khớp `config.default.yaml`; chi phí 450.000 đồng đang `\tbd{}` chờ nhóm chốt |
+| 04-khao-sat-yeu-cau | khao-sat-san-pham.tex | GIỮ | 4.1 | đã chuyển | Thông số khớp trang hãng (06/12). Imou lấy 720.000 (06/12, nguồn Điện máy Chợ Lớn); Tapo, EZVIZ giữ giá ghi 15/11. Bỏ hình ba camera |
+| 04-khao-sat-yeu-cau | so-sanh-giai-phap.tex | GIỮ | 4.2 | đã đối chiếu code | Cột nhóm khớp `config.default.yaml`; chi phí 450.000 đồng = giá webcam |
 | 04-khao-sat-yeu-cau | de-xuat-phuong-an.tex | GỘP | 4.3 + 2.8 | chưa chuyển | Bảng lý do: YOLO11m; phương án thay thế chỉ so đặc tính, trừ n/s/m đã đo tốc độ |
 | 04-khao-sat-yeu-cau | yeu-cau-chuc-nang.tex | GIỮ | 4.4 | chưa chuyển | Sửa #7 (nghiêm ngặt = chụp ảnh), #15 (bỏ chế độ demo) |
 | 04-khao-sat-yeu-cau | yeu-cau-ky-thuat.tex | GIỮ | 4.5 | chưa chuyển | Sửa NextJS; Python 3.12-3.14, máy demo 3.14 |
