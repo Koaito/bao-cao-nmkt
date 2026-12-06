@@ -26,7 +26,7 @@ trong đó $(x_1;y_1)$ và $(x_2;y_2)$ là góc trên-trái và góc dưới-ph�
 Khung hình $1280\times 720$, hộp người có góc trên-trái $(400;100)$ và góc dưới-phải $(600;500)$. Điểm chân là $P_{chan}=((400+600)/2;\ 500)=(500;500)$, sau chuẩn hóa theo \eqnref{eq:ch02-chuan-hoa} là $(\num{0.39};\ \num{0.69})$.
 \end{vidu}
 
-Để kiểm tra điểm $P$ nằm trong hay ngoài đa giác, thuật toán Ray-Casting bắn từ $P$ một tia nằm ngang sang phải và đếm số lần tia cắt các cạnh của đa giác (\ttref{tt:ch02-ray-casting}, \figref{fig:ch02-ray-casting}): số lần cắt lẻ thì $P$ ở trong, số lần cắt chẵn (kể cả 0) thì $P$ ở ngoài. Lý do là mỗi lần cắt một cạnh tương ứng một lần đi qua biên và đổi trạng thái ngoài $\leftrightarrow$ trong, trong khi tia kết thúc ở vô cực (chắc chắn nằm ngoài). Cách đếm này đúng cả với đa giác lõm và chỉ cần duyệt mỗi cạnh một lần, độ phức tạp $O(n)$ với $n$ là số đỉnh, nên không gây độ trễ.
+Để kiểm tra điểm $P$ nằm trong hay ngoài đa giác, thuật toán Ray-Casting \cite{shimrat-1962-polygon} bắn từ $P$ một tia nằm ngang sang phải và đếm số lần tia cắt các cạnh của đa giác (\ttref{tt:ch02-ray-casting}, \figref{fig:ch02-ray-casting}): số lần cắt lẻ thì $P$ ở trong, số lần cắt chẵn (kể cả 0) thì $P$ ở ngoài. Lý do là mỗi lần cắt một cạnh tương ứng một lần đi qua biên và đổi trạng thái ngoài $\leftrightarrow$ trong, trong khi tia kết thúc ở vô cực (chắc chắn nằm ngoài). Cách đếm này đúng cả với đa giác lõm và chỉ cần duyệt mỗi cạnh một lần, độ phức tạp $O(n)$ với $n$ là số đỉnh, nên không gây độ trễ.
 
 Tia từ $P=(x_P;y_P)$ cắt cạnh nối hai đỉnh $(x_i;y_i)$ và $(x_j;y_j)$ khi hai đỉnh nằm ở hai phía của đường ngang qua $P$ và giao điểm nằm bên phải $P$:
 \begin{equation}\label{eq:ch02-cat-canh}

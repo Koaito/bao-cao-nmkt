@@ -30,7 +30,7 @@ Như \figref{fig:ch02-iou}, hộp $A$ có hai góc đối diện $(0;0)$ và $(4
 
 \subsection{Nguyên lý của YOLO}
 
-YOLO (\textit{You Only Look Once}) \cite{redmon-2016-yolo} là họ mô hình phát hiện đối tượng dựa trên mạng nơ-ron tích chập (CNN). CNN trượt các bộ lọc nhỏ lên ảnh để trích đặc trưng: các tầng đầu nhận ra cạnh, góc; các tầng sau ghép thành những hình dạng phức tạp hơn như tay, chân, dáng người. Khác với các mô hình hai giai đoạn như Faster R-CNN (đề xuất vùng có thể chứa vật rồi mới phân loại), YOLO là mô hình một giai đoạn (\textit{one-stage}): toàn bộ ảnh đi qua mạng một lần duy nhất để dự đoán đồng thời vị trí và loại đối tượng, nên đạt tốc độ cao, phù hợp với giám sát thời gian thực.
+YOLO (\textit{You Only Look Once}) \cite{redmon-2016-yolo} là họ mô hình phát hiện đối tượng dựa trên mạng nơ-ron tích chập (CNN). CNN trượt các bộ lọc nhỏ lên ảnh để trích đặc trưng: các tầng đầu nhận ra cạnh, góc; các tầng sau ghép thành những hình dạng phức tạp hơn như tay, chân, dáng người. Khác với các mô hình hai giai đoạn như Faster R-CNN \cite{ren-2015-fasterrcnn} (đề xuất vùng có thể chứa vật rồi mới phân loại), YOLO là mô hình một giai đoạn (\textit{one-stage}): toàn bộ ảnh đi qua mạng một lần duy nhất để dự đoán đồng thời vị trí và loại đối tượng, nên đạt tốc độ cao, phù hợp với giám sát thời gian thực.
 
 Một người thường bị mạng dự đoán bằng nhiều hộp chồng lên nhau. Bước NMS (\textit{Non-Maximum Suppression}) giữ hộp có độ tin cậy cao nhất và loại các hộp chồng lên nó quá nhiều theo IoU, để mỗi người còn đúng một hộp. Như vậy, quy trình tổng quát là: ảnh được đưa về kích thước chuẩn, đi qua CNN để dự đoán hộp, NMS lọc hộp trùng, rồi cho ra danh sách người trong khung hình.
 

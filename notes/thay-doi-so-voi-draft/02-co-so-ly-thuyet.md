@@ -40,6 +40,6 @@
 
 ## Việc còn nghi ngờ hoặc chờ số liệu
 
-- Kalman, thuật toán Hungary, Ray-Casting, Faster R-CNN, NMS không có nguồn trích (draft cũng không trích). Có muốn thêm nguồn gốc (Kalman 1960, Kuhn 1955, Ren 2015...) không? Chưa thêm vì chưa kiểm từng trường.
+- Đã thêm nguồn gốc (06/12): Kalman 1960, Kuhn 1955, Shimrat 1962 (Ray-Casting), Ren 2015 (Faster R-CNN). Thông tin theo trí nhớ, đã tra có tồn tại; đối chiếu từng trường ở Giai đoạn 5. NMS không trích.
 - "Bộ phát hiện kiểu RetinaFace": model zoo ghi buffalo_l dùng RetinaFace-10GF; chưa mở file model trên máy demo để xác nhận.
 - Mục 2.1.3 nhắc `\YoloModel` và 2.3.3 nhắc ngưỡng 0,45 để nối với Chương 4/6; muốn chương hoàn toàn "chỉ lý thuyết" thì bỏ hai câu này.
