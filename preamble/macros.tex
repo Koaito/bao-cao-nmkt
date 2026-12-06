@@ -1,0 +1,47 @@
+% =====================================================================
+% Macro dùng chung.
+% =====================================================================
+
+% ---- Tham chiếu chéo: LUÔN dùng \label/\ref, không gõ số bằng tay ----
+% Quy ước nhãn:  ch:<ten>  sec:chNN-<ten>  fig:chNN-<ten>  tab:chNN-<ten>  eq:chNN-<ten>
+\newcommand{\chapref}[1]{Chương~\ref{#1}}
+\newcommand{\secref}[1]{mục~\ref{#1}}
+\newcommand{\Secref}[1]{Mục~\ref{#1}}
+\newcommand{\figref}[1]{Hình~\ref{#1}}
+\newcommand{\tabref}[1]{Bảng~\ref{#1}}
+\newcommand{\eqnref}[1]{công thức~(\ref{#1})}
+\newcommand{\appref}[1]{Phụ lục~\ref{#1}}
+
+% ---- Tên tham số/hàm/tệp trong mã (đơn cách) ----
+\newcommand{\code}[1]{\texttt{\detokenize{#1}}}   % gõ thẳng \code{lost_s}, không cần \_
+
+% ---- Chỗ chưa xong: placeholder ----
+% Bản nháp: hiện khung màu để dễ thấy.  Bản FINAL (xem README): biên dịch DỪNG với lỗi
+% nếu còn sót bất kỳ \placeholder / \todo / \tbd nào.
+%   \placeholder{...}  một đoạn/mục chưa viết hoặc chưa có số liệu
+%   \todo{...}         ghi chú cần sửa ngay trong câu văn
+%   \tbd{...}          một giá trị còn thiếu (MSSV, số đo...)
+\ifdefined\BaoCaoFinal
+  \newcommand{\placeholder}[1]{\PackageError{baocao}{Con \string\placeholder: #1}{Dien noi dung that truoc khi nop.}}
+  \newcommand{\todo}[1]{\PackageError{baocao}{Con \string\todo: #1}{Xu ly ghi chu truoc khi nop.}}
+  \newcommand{\tbd}[1]{\PackageError{baocao}{Con \string\tbd: #1}{Dien gia tri that truoc khi nop.}}
+\else
+  \newcommand{\placeholder}[1]{%
+    \par\noindent\fcolorbox{red!60!black}{yellow!25}{%
+      \parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{%
+        \singlespacing\small\textbf{CHƯA XONG:} #1}}\par\medskip}
+  \newcommand{\todo}[1]{{\color{red!70!black}\textbf{[CẦN SỬA: #1]}}}
+  \newcommand{\tbd}[1]{\colorbox{yellow!50}{\textbf{[#1]}}}
+\fi
+
+% ---- Phụ lục: đổi cách đánh số sang chữ cái ----
+\newcommand{\appendixsetup}{%
+  \appendix
+  \renewcommand\chaptername{PHỤ LỤC}%
+  \renewcommand\thechapter{\Alph{chapter}}%
+  \renewcommand\thesection{\Alph{chapter}.\arabic{section}}%
+  \renewcommand\thefigure{\Alph{chapter}.\arabic{figure}}%
+  \renewcommand\thetable{\Alph{chapter}.\arabic{table}}%
+  % Mục lục: các dòng chương từ đây trở đi mang tiền tố “PHỤ LỤC” thay vì “CHƯƠNG”
+  \addtocontents{toc}{\protect\renewcommand{\protect\cftchappresnum}{PHỤ LỤC\protect\ }}%
+}

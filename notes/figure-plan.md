@@ -1,0 +1,9 @@
+# Kế hoạch hình, bảng, đồ thị (Giai đoạn 4)
+
+Điền khi đọc từng mục ở Giai đoạn 3. Mỗi dòng: mục · loại (ảnh / sơ đồ TikZ / đồ thị từ CSV / bảng) · nguồn · trạng thái.
+
+| Mục | Loại | Nội dung | Nguồn | Trạng thái |
+|---|---|---|---|---|
+| _(chưa có)_ | | | | |
+
+Quy ước: hình có mặt người chỉ dùng khi người trong ảnh đồng ý; đồ thị và bảng số liệu sinh bằng `scripts/`, không dán tay.

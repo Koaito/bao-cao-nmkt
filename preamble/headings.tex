@@ -1,0 +1,68 @@
+% =====================================================================
+% Kiểu tiêu đề chương/mục và mục lục.
+% Chương: "CHƯƠNG I: TỔNG QUAN ĐỀ TÀI" (một dòng, in hoa, đậm, căn giữa)
+% =====================================================================
+\titleformat{\chapter}[block]
+  {\centering\bfseries\fontsize{14}{17}\selectfont}
+  {\chaptername\ \thechapter:}{0.5em}{\MakeUppercase}
+\titleformat{name=\chapter,numberless}[block]
+  {\centering\bfseries\fontsize{14}{17}\selectfont}
+  {}{0pt}{\MakeUppercase}
+\titlespacing*{\chapter}{0pt}{0pt}{22pt}
+
+\titleformat{\section}
+  {\normalfont\bfseries\fontsize{13}{15}\selectfont\raggedright}
+  {\thesection.}{0.6em}{}
+\titlespacing*{\section}{0pt}{14pt plus 2pt}{6pt}
+
+\titleformat{\subsection}
+  {\normalfont\bfseries\itshape\fontsize{13}{15}\selectfont\raggedright}
+  {\thesubsection.}{0.6em}{}
+\titlespacing*{\subsection}{0pt}{10pt plus 2pt}{4pt}
+
+% ---- Mục lục / danh mục hình / danh mục bảng (tocloft) ----
+% Tiêu đề các danh mục: căn giữa, in hoa, cùng kiểu với tiêu đề chương
+\renewcommand{\cfttoctitlefont}{\hfill\bfseries\fontsize{14}{17}\selectfont\MakeUppercase}
+\renewcommand{\cftlottitlefont}{\hfill\bfseries\fontsize{14}{17}\selectfont\MakeUppercase}
+\renewcommand{\cftloftitlefont}{\hfill\bfseries\fontsize{14}{17}\selectfont\MakeUppercase}
+\renewcommand{\cftaftertoctitle}{\hfill}
+\renewcommand{\cftafterlottitle}{\hfill}
+\renewcommand{\cftafterloftitle}{\hfill}
+\setlength{\cftbeforetoctitleskip}{0pt}
+\setlength{\cftbeforelottitleskip}{0pt}
+\setlength{\cftbeforeloftitleskip}{0pt}
+\setlength{\cftaftertoctitleskip}{22pt}
+\setlength{\cftafterlottitleskip}{22pt}
+\setlength{\cftafterloftitleskip}{22pt}
+
+\renewcommand{\cftdot}{.}
+\renewcommand{\cftdotsep}{1}
+\setlength{\cftbeforechapskip}{8pt}
+\setlength{\cftbeforesecskip}{3pt}
+\setlength{\cftbeforesubsecskip}{2pt}
+
+\renewcommand{\cftchapfont}{\bfseries}
+\renewcommand{\cftchappagefont}{\bfseries}
+\renewcommand{\cftchappresnum}{\chaptername\ }
+\renewcommand{\cftchapaftersnum}{:}
+\renewcommand{\cftchapleader}{\bfseries\cftdotfill{\cftchapdotsep}}
+\renewcommand{\cftchapdotsep}{\cftdotsep}
+
+\renewcommand{\cftsecaftersnum}{.}
+\renewcommand{\cftsubsecaftersnum}{.}
+\setlength{\cftsecindent}{1em}
+\setlength{\cftsecnumwidth}{2.6em}
+\setlength{\cftsubsecindent}{3.6em}
+\setlength{\cftsubsecnumwidth}{3.4em}
+
+\renewcommand{\cftfigpresnum}{\figurename\ }
+\renewcommand{\cftfigaftersnum}{.}
+\renewcommand{\cfttabpresnum}{\tablename\ }
+\renewcommand{\cfttabaftersnum}{.}
+\setlength{\cftfignumwidth}{4.6em}
+\setlength{\cfttabnumwidth}{4.6em}
+\setlength{\cftfigindent}{0em}
+\setlength{\cfttabindent}{0em}
+
+% Độ rộng ô số chương = độ rộng của "CHƯƠNG VIII:" (đủ cho cả "PHỤ LỤC A:")
+\AtBeginDocument{\settowidth{\cftchapnumwidth}{\bfseries CHƯƠNG VIII:\ }}

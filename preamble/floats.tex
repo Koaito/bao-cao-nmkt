@@ -1,0 +1,27 @@
+% =====================================================================
+% Hình, bảng và chú thích.
+% Quy ước: chú thích BẢNG ở trên bảng, chú thích HÌNH ở dưới hình.
+% =====================================================================
+\captionsetup{font=small, labelfont=bf, labelsep=period, justification=centering,
+              singlelinecheck=true, skip=6pt}
+\captionsetup[table]{position=above}
+\captionsetup[figure]{position=below}
+
+\setlength{\intextsep}{10pt plus 2pt minus 2pt}
+\setlength{\textfloatsep}{12pt plus 2pt minus 2pt}
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\bottomfraction}{0.9}
+\renewcommand{\textfraction}{0.1}
+\renewcommand{\floatpagefraction}{0.8}
+
+% Bảng: chữ nhỏ hơn thân bài, đơn cách; hàng thoáng
+\renewcommand{\arraystretch}{1.2}
+\AtBeginEnvironment{table}{\small\singlespacing}
+\AtBeginEnvironment{longtable}{\small\singlespacing}
+% Dòng đầu bảng in đậm, dùng kèm booktabs: \toprule \textbf{...} \midrule ... \bottomrule
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+
+% Hình: mặc định căn giữa
+\AtBeginEnvironment{figure}{\centering}
+\graphicspath{{figures/}{figures/generated/}}

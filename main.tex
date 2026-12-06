@@ -1,0 +1,66 @@
+% !TEX program = xelatex
+% =====================================================================
+% BÁO CÁO HỌC PHẦN NHẬP MÔN KỸ THUẬT (AS1001) -- NHÓM 4
+% main.tex chỉ ghép các phần; KHÔNG viết nội dung ở đây.
+%   Bản nháp:  latexmk -outdir=build main.tex
+%   Bản final: xem README.md (mục "Bản nộp")
+% =====================================================================
+\documentclass[12pt,a4paper,oneside]{report}
+
+\input{preamble/fonts}
+\input{preamble/packages}
+\input{preamble/tikz}
+\input{preamble/layout}
+\input{preamble/headings}
+\input{preamble/floats}
+\input{preamble/facts}
+\input{preamble/macros}
+
+\hypersetup{pdftitle={\ReportTitle}, pdfauthor={Nhóm \GroupNo -- \ClassName -- \Semester}}
+
+\begin{document}
+
+% ---------- Phần đầu (không đánh số trang / số La Mã thường) ----------
+\input{frontmatter/cover}
+\pagenumbering{roman}
+\input{frontmatter/members}
+\input{frontmatter/examiner}
+\tableofcontents
+\clearpage
+\listoffigures
+\clearpage
+\listoftables
+\clearpage
+\input{frontmatter/abbreviations}
+
+% ---------- Nội dung chính (số trang Ả Rập, bắt đầu từ 1) ----------
+% Muốn biên dịch nhanh một vài chương: đặt % trước các dòng không cần.
+\clearpage
+\pagenumbering{arabic}
+\input{chapters/01-tong-quan/index}
+\input{chapters/02-co-so-ly-thuyet/index}
+\input{chapters/03-du-lieu/index}
+\input{chapters/04-khao-sat-thiet-ke/index}
+\input{chapters/05-trien-khai/index}
+\input{chapters/06-kiem-thu-danh-gia/index}
+\input{chapters/07-ket-luan/index}
+
+% ---------- Tài liệu tham khảo và phụ lục ----------
+% BibTeX báo lỗi khi tài liệu chưa có \cite nào. Vì vậy, cho tới khi chương đầu tiên có
+% trích dẫn (Giai đoạn 3), mục này chỉ là một placeholder. Khi đó: đổi thành \citationstrue
+% và XÓA nhánh \else.
+\newif\ifcitations
+\citationsfalse
+\ifcitations
+  \renewcommand\bibsection{\chapter*{\bibname}\addcontentsline{toc}{chapter}{\bibname}}
+  \bibliographystyle{unsrtnat}
+  \bibliography{bib/references}
+\else
+  \chapter*{\bibname}\addcontentsline{toc}{chapter}{\bibname}
+  \placeholder{Danh sách tài liệu tham khảo (Giai đoạn 3).}
+\fi
+
+\appendixsetup
+\input{appendix/index}
+
+\end{document}

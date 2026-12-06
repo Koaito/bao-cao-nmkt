@@ -1,0 +1,35 @@
+% =====================================================================
+% "NGUỒN SỰ THẬT" cho thông tin và số liệu dùng ở nhiều nơi.
+% Đổi một giá trị ở đây thì cả báo cáo tự cập nhật. Mỗi dòng ghi nguồn.
+% Chỉ thêm giá trị đã đối chiếu với sản phẩm; chưa chắc thì dùng \tbd{...}.
+% =====================================================================
+
+% ---- Thông tin báo cáo (từ trang bìa bản draft) ----
+\newcommand{\ReportTitle}{Ứng dụng các mô hình học máy và thuật toán vào camera AI quản lý chống trộm}
+\newcommand{\CourseName}{Nhập môn kỹ thuật}
+\newcommand{\CourseCode}{AS1001}
+\newcommand{\ClassName}{L01}
+\newcommand{\GroupNo}{4}
+\newcommand{\Semester}{HK261}
+\newcommand{\Advisor}{Thầy Mai Hữu Xuân}
+\newcommand{\ReportYear}{2026}
+
+% ---- Cấu hình sản phẩm (nguồn: config/config.default.yaml của sản phẩm, chốt ngày 05/12/2026) ----
+\newcommand{\YoloModel}{YOLO11m}            % detect.model
+\newcommand{\YoloImgsz}{\num{960}}          % detect.imgsz
+\newcommand{\YoloConf}{\num{0.2}}           % detect.conf
+\newcommand{\FaceModel}{InsightFace buffalo\_l}
+\newcommand{\FaceThreshold}{\num{0.45}}     % face.threshold (đã hạ từ 0,50 theo quyết định 04/12)
+\newcommand{\TrackLostSec}{\num{1.5}}       % track.lost_s     (giá trị tạm)
+\newcommand{\TrackMatchThresh}{\num{0.6}}   % track.match_thresh (giá trị tạm)
+\newcommand{\DwellSec}{\num{10}}            % rules.dwell_sec  (T)
+\newcommand{\CooldownSec}{\num{30}}         % rules.cooldown_sec
+\newcommand{\PendingSec}{\num{6}}           % rules.pending_sec (giá trị tạm)
+\newcommand{\CamResolution}{\num{1280}\texttimes\num{720}}
+
+% ---- Chỉ tiêu đo Q1--Q5 (nguồn: Excel nhóm, sheet "Phạm vi và quy tắc", mục E) ----
+% Mục tiêu khởi điểm do nhóm tự đặt, chưa trích từ tài liệu nào.
+\newcommand{\QOneTarget}{\ensuremath{\geq}\,\qty{10}{FPS}}
+\newcommand{\QTwoTarget}{\ensuremath{\leq}\,\qty{3}{s}}
+\newcommand{\QThreeTarget}{\ensuremath{\geq}\,\qty{85}{\percent}\ /\ \ensuremath{\leq}\,\qty{2}{\percent}}
+\newcommand{\QFourTarget}{\ensuremath{\leq}\,\num{3}\ lần/\qty{30}{min}}

@@ -1,0 +1,17 @@
+# Chuẩn hóa xuống dòng: file văn bản luôn LF trong repo (tránh diff nhiễu giữa Windows/macOS/Linux)
+* text=auto
+*.tex  text eol=lf
+*.bib  text eol=lf
+*.md   text eol=lf
+*.py   text eol=lf
+*.csv  text eol=lf
+*.sty  text eol=lf
+latexmkrc text eol=lf
+Makefile text eol=lf
+
+# Nhị phân: không diff, không đổi xuống dòng
+*.docx binary
+*.pdf  binary
+*.png  binary
+*.jpg  binary
+*.jpeg binary

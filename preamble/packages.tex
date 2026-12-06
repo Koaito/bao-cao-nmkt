@@ -1,0 +1,44 @@
+% =====================================================================
+% Các gói dùng chung. Thêm gói mới ở ĐÂY, không thêm rải rác trong chương.
+% Thứ tự quan trọng: hyperref luôn nạp cuối cùng (xem layout/floats).
+% =====================================================================
+\usepackage{geometry}
+\usepackage{setspace}
+\usepackage{etoolbox}
+\usepackage[table]{xcolor}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{enumitem}
+\usepackage{indentfirst}   % đoạn đầu sau tiêu đề cũng thụt dòng (quy ước văn bản tiếng Việt)
+
+% Bảng
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{tabularx}
+\usepackage{multirow}
+\usepackage{makecell}
+
+% Số liệu (amsmath và unicode-math nạp trong fonts.tex) (dấu thập phân là dấu phẩy, dấu nghìn là dấu chấm)
+\usepackage{siunitx}
+\sisetup{
+  output-decimal-marker = {,},
+  group-separator       = {.},
+  group-minimum-digits  = 4,
+  range-phrase          = {\,--\,},
+  mode                  = text,   % số và đơn vị dùng font thân bài, không dùng font toán
+}
+
+% Tài liệu tham khảo: natbib + BibTeX, kiểu số thứ tự theo thứ tự trích dẫn [1]
+\usepackage[numbers,sort&compress]{natbib}
+
+% Tiêu đề, đầu/chân trang, mục lục, chú thích hình/bảng
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{tocloft}
+\usepackage{caption}
+\usepackage{subcaption}
+
+% Liên kết (nạp sau cùng)
+\usepackage{xurl}
+\usepackage[hidelinks,unicode,bookmarksnumbered,pdfusetitle]{hyperref}

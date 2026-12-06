@@ -1,0 +1,36 @@
+# --- Sản phẩm biên dịch ---
+/build/
+*.aux
+*.log
+*.out
+*.toc
+*.lof
+*.lot
+*.bbl
+*.blg
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.xdv
+*.run.xml
+*.bcf
+
+# --- Hệ điều hành / editor ---
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+.idea/
+# .vscode/settings.json được theo dõi có chủ đích; bỏ qua phần còn lại
+.vscode/*
+!.vscode/settings.json
+
+# --- Python ---
+__pycache__/
+*.pyc
+.venv/
+
+# --- Quyền riêng tư: KHÔNG đưa ảnh khuôn mặt / dữ liệu thô vào repo ---
+/data/raw/
+/data/known/
+/data/events/

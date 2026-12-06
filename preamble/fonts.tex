@@ -1,0 +1,29 @@
+% =====================================================================
+% Font. Ưu tiên Times New Roman (máy Windows/macOS); nếu không có
+% (Linux, Overleaf) thì dùng TeX Gyre Termes (tương thích số đo với Times).
+% =====================================================================
+\usepackage{fontspec}
+\defaultfontfeatures{Ligatures=TeX}
+
+\IfFontExistsTF{Times New Roman}
+  {\setmainfont{Times New Roman}}
+  {\setmainfont{TeX Gyre Termes}}
+
+\IfFontExistsTF{Arial}
+  {\setsansfont{Arial}}
+  {\setsansfont{TeX Gyre Heros}}
+
+% Font đơn cách: dùng cho tên tham số, tên file, mã (\texttt{lost_s})
+\IfFontExistsTF{Consolas}
+  {\setmonofont{Consolas}[Scale=MatchLowercase]}
+  {\setmonofont{TeX Gyre Cursor}[Scale=MatchLowercase]}
+
+% Font toán: khớp với Times nếu có; không có thì dùng Latin Modern Math (luôn có trong TeX Live).
+% amsmath phải nạp trước unicode-math.
+\usepackage{amsmath}
+\usepackage{unicode-math}
+\IfFontExistsTF{TeX Gyre Termes Math}
+  {\setmathfont{TeX Gyre Termes Math}}
+  {\IfFontExistsTF{STIX Two Math}
+    {\setmathfont{STIX Two Math}}
+    {\setmathfont{Latin Modern Math}}}
