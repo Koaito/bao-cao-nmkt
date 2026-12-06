@@ -42,9 +42,10 @@
 % Tên gọi tiếng Việt (không phụ thuộc gói ngôn ngữ để tránh lỗi môi trường)
 \renewcommand\chaptername{CHƯƠNG}
 \renewcommand\appendixname{PHỤ LỤC}
-\renewcommand\contentsname{Mục lục}
-\renewcommand\listfigurename{Danh mục hình}
-\renewcommand\listtablename{Danh mục bảng}
+% Tiêu đề viết hoa sẵn (không dùng \MakeUppercase trong tocloft: lỗi với LaTeX 2026-06)
+\renewcommand\contentsname{MỤC LỤC}
+\renewcommand\listfigurename{DANH MỤC HÌNH}
+\renewcommand\listtablename{DANH MỤC BẢNG}
 \renewcommand\bibname{Tài liệu tham khảo}
 \renewcommand\figurename{Hình}
 \renewcommand\tablename{Bảng}
