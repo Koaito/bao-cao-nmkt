@@ -8,9 +8,9 @@ Phát hiện chỉ cho biết mỗi khung hình có những người nào, chưa
 
 \subsection{Hai công cụ nền tảng}
 
-\textbf{Bộ lọc Kalman} mô hình hóa chuyển động của từng người (vị trí và vận tốc) để dự đoán hộp ở khung kế tiếp, rồi hiệu chỉnh khi có kết quả đo mới. Nhờ vậy, người bị che trong thời gian ngắn vẫn được dự đoán vị trí.
+\textbf{Bộ lọc Kalman} \cite{kalman-1960-filtering} mô hình hóa chuyển động của từng người (vị trí và vận tốc) để dự đoán hộp ở khung kế tiếp, rồi hiệu chỉnh khi có kết quả đo mới. Nhờ vậy, người bị che trong thời gian ngắn vẫn được dự đoán vị trí.
 
-\textbf{Thuật toán Hungary} giải bài toán ghép cặp tối ưu giữa các người đang theo dõi và các hộp mới sao cho tổng chi phí nhỏ nhất, với chi phí của một cặp là $(1-\mathrm{IoU})$:
+\textbf{Thuật toán Hungary} \cite{kuhn-1955-hungarian} giải bài toán ghép cặp tối ưu giữa các người đang theo dõi và các hộp mới sao cho tổng chi phí nhỏ nhất, với chi phí của một cặp là $(1-\mathrm{IoU})$:
 \begin{equation}\label{eq:ch02-chi-phi-ghep}
   c(i,j)=1-\mathrm{IoU}(T_i,D_j)
 \end{equation}
