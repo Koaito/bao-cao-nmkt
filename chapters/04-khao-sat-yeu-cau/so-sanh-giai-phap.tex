@@ -1,3 +1,44 @@
 \section{So sánh các giải pháp trên thị trường}\label{sec:ch04-so-sanh-giai-phap}
 
-\placeholder{Chuyển từ bản draft (Giai đoạn 3).}
+\tabref{tab:ch04-so-sanh-camera} đặt ba camera thương mại ở \secref{sec:ch04-khao-sat-san-pham} cạnh hệ thống của nhóm theo cùng một bộ tiêu chí. Các ô của ba camera lấy từ tài liệu của hãng, nên chỉ ghi những gì hãng công bố; ô ghi “không nêu” nghĩa là tài liệu thông số không đề cập, chưa chắc camera không có tính năng đó.
+
+\begingroup
+\small
+\begin{longtable}{@{}L{2.3cm}L{2.7cm}L{2.7cm}L{2.7cm}L{3.9cm}@{}}
+  \caption{So sánh ba camera thương mại với hệ thống của nhóm}\label{tab:ch04-so-sanh-camera}\\
+  \toprule
+  \textbf{Tiêu chí} & \textbf{TP-Link Tapo C320WS} & \textbf{EZVIZ H8c Pro 2K} & \textbf{Imou Ranger 2 Pro 5MP (IPC-A52 Pro)} & \textbf{Hệ thống của nhóm}\\
+  \midrule
+  \endfirsthead
+  \toprule
+  \textbf{Tiêu chí} & \textbf{TP-Link Tapo C320WS} & \textbf{EZVIZ H8c Pro 2K} & \textbf{Imou Ranger 2 Pro 5MP (IPC-A52 Pro)} & \textbf{Hệ thống của nhóm}\\
+  \midrule
+  \endhead
+  \midrule
+  \multicolumn{5}{r}{\footnotesize\textit{(còn tiếp ở trang sau)}}\\
+  \endfoot
+  \bottomrule
+  \endlastfoot
+  Giá tham khảo (15/11/2026) & \num{890000} đồng & \num{920000} đồng & \num{670000} đồng & Chạy trên laptop và webcam USB của nhóm, không có thuê bao; chi phí thêm cho webcam \tbd{450.000 đồng}\\
+  Loại, chống nước & Ngoài trời, IP66 & Ngoài trời, hãng ghi “Weatherproof” và không nêu mã IP & Hãng không nêu mã IP; nhà bán lẻ mô tả dùng trong nhà & Trong nhà hoặc sân trường, webcam cố định\\
+  Độ phân giải & 2560\texttimes1440 (2K QHD), \qty{15}{FPS} & 2304\texttimes1296 (2K), \qty{30}{FPS} & 2688\texttimes1664 (5MP), \qty{20}{FPS} & \Webcam, \CamResolution\ (HD); luồng xem trên web tối đa \qty{15}{FPS}\\
+  Góc quan sát & \qty{113}{\degree} chéo, cố định & Xoay ngang \qty{350}{\degree}, dọc \qty{80}{\degree} & Xoay ngang \qtyrange{0}{355}{\degree}, dọc \qty{-5}{\degree} đến \qty{80}{\degree} & Webcam cố định, góc theo webcam\\
+  Phát hiện bằng AI & Chuyển động, người, phương tiện, xâm nhập, vượt vạch, can thiệp & Hình dáng người; tự động theo dõi người & Người, thú cưng, âm thanh bất thường; tự động theo dõi & Phát hiện người (\YoloModel) và gán ID theo dõi (ByteTrack hoặc DeepSORT, chọn bằng cấu hình)\\
+  Nhận diện khuôn mặt, phân biệt người quen và người lạ & Không nêu & Không nêu & Không nêu & Có, \FaceModel\ so với ảnh đăng ký, ngưỡng mặc định \FaceThreshold\\
+  Vùng cảnh báo tùy chỉnh & Có (vùng hoạt động) & Có (vùng cảnh báo tùy chỉnh) & Có (vùng phát hiện chuyển động) & Có vùng cấm đa giác nhiều đỉnh, vẽ trên web, mỗi camera một vùng\\
+  Báo động tại chỗ & Còi \qty{91}{dB} (đo ở \qty{10}{cm}) và đèn & Còi và đèn nhấp nháy; hãng không nêu mức dB & Còi tùy chỉnh & Âm báo phát trên laptop, ảnh sự kiện và dòng log; banner trên web\\
+  Lưu trữ & microSD tối đa \qty{512}{GB}; Tapo Care trả phí & microSD tối đa \qty{512}{GB}; CloudPlay cần đăng ký, hãng không nêu giá gói & microSD tối đa \qty{512}{GB}; dịch vụ đám mây của hãng & SQLite và ảnh lưu trên máy, ảnh giữ \num{30} ngày; ảnh người quen không đưa lên Git\\
+  Giao thức tích hợp & ONVIF và RTSP & Giao thức riêng của hãng; không nêu ONVIF, RTSP & ONVIF; không nêu RTSP & Webcam USB; nguồn RTSP là hướng mở rộng đã có trong thiết kế\\
+  Kết nối, nguồn điện & Wi-Fi \qty{2,4}{GHz} hoặc Ethernet; adapter \qty{9}{V}, \qty{0,6}{A} & Wi-Fi \qty{2,4}{GHz} và RJ45; \qty{12}{V}, \qty{1}{A} & Wi-Fi 6 hai băng tần và LAN; \qty{5}{V}, \qty{1}{A} (USB-C) & USB; nguồn từ laptop\\
+\end{longtable}
+\endgroup
+
+Từ \tabref{tab:ch04-so-sanh-camera}, nhóm có những nhận xét như sau.
+
+\noindent\textbf{Về phần cứng.} Cả ba camera đều mạnh với độ phân giải từ 2K đến 5MP, hồng ngoại, quay màu ban đêm, còi báo động và thẻ nhớ \qty{512}{GB}; riêng EZVIZ và Imou còn xoay được để đổi khung hình.
+
+\noindent\textbf{Về dữ liệu.} Ba camera đều có dịch vụ đám mây riêng, nên người dùng vừa phụ thuộc ứng dụng của hãng vừa có thể phát sinh chi phí thuê bao nếu dùng dịch vụ này.
+
+\noindent\textbf{Về kết nối.} Tapo C320WS và Imou hỗ trợ ONVIF (Tapo có cả RTSP), nên có thể đưa hình vào hệ thống xử lý riêng; EZVIZ dùng giao thức riêng nên khó tích hợp hơn. Đây là cơ sở để nhóm thiết kế đầu vào camera dạng RTSP như một hướng mở rộng.
+
+Có thể thấy, các camera thương mại làm rất tốt về phần cứng và đã có phát hiện người bằng AI, nhưng tài liệu thông số của hãng không nêu khả năng phân biệt người quen với người lạ hay luật cảnh báo kết hợp nhiều điều kiện. Vì vậy, nhóm tập trung xây dựng phần thuật toán để tối ưu hệ thống camera AI.

@@ -31,7 +31,7 @@ File này là nguồn duy nhất cho "đang làm tới đâu" của Giai đoạn
 - Xong khi: build có danh mục tài liệu tham khảo. **Đã xong 06/12/2026** (build ra 20 mục; chi tiết ở `gd3-buoc0.md`).
 
 ### Bước 1. Chương 4: Khảo sát và yêu cầu (làm đầu tiên, các chương sau tham chiếu về đây)
-- [ ] **1a** (lớn vì phải tra nguồn): khảo sát 3 camera và bảng so sánh. Kiểm lại thông số và giá (15/11/2026) với nguồn [8]–[15]; sửa cột "Hệ thống của nhóm" (YOLO11m; chi phí 450.000 đồng đang chờ nhóm chốt).
+- [x] **1a** (lớn vì phải tra nguồn): khảo sát 3 camera và bảng so sánh. Kiểm lại thông số và giá (15/11/2026) với nguồn [8]–[15]; sửa cột "Hệ thống của nhóm" (YOLO11m; chi phí 450.000 đồng đang chờ nhóm chốt). **Xong 06/12/2026**: thông số khớp trang hãng; còn treo: hình ba camera, giá 15/11, chi phí 450.000 đồng (chi tiết ở `thay-doi-so-voi-draft/04-khao-sat-yeu-cau.md`).
 - [ ] **1b** (vừa): đề xuất phương án (gộp 4.3 + 2.8, bảng lý do chọn công nghệ); yêu cầu chức năng (sửa #7, #15); yêu cầu kỹ thuật (bỏ NextJS; Python 3.12–3.14, máy demo 3.14).
 - [ ] **1c** (nhỏ): mục chỉ tiêu Q1–Q5 mới (Q5 = so n/s/m theo imgsz), có `\label` cho từng chỉ tiêu.
 - Xong khi: Q1–Q5 và các yêu cầu có nhãn; bảng tự đánh số.

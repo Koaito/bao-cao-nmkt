@@ -2,7 +2,10 @@
 
 ## Cần nhóm làm / trả lời
 - [ ] MSSV còn thiếu, vai trò và nhiệm vụ từng thành viên (`frontmatter/members.tex`).
-- [ ] Chốt chi phí hệ thống "450.000 đồng" (draft mục 4.2 đang highlight).
+- [ ] Chốt chi phí hệ thống "450.000 đồng" (draft mục 4.2 đang highlight): là giá webcam hay cả bộ? Hiện là `\tbd{}` trong `so-sanh-giai-phap.tex`.
+- [ ] Xem lại ghi chép giá ngày 15/11/2026 của ba camera, nhất là Imou 670.000 đồng (có thể là giá mẫu IPC-A52P không Pro; CellphoneS hiện ghi bản Pro 640.000).
+- [ ] Ảnh ba camera cho mục 4.1: lấy ảnh từ trang hãng (ghi nguồn) hoặc bỏ hình (`figure-plan.md`).
+- [ ] Quyết định có dẫn trang bán Rapoo C260 (HACOM, GearVN) không; đề xuất: không dẫn vì nhóm tự mua.
 - [ ] Sửa Excel (làm sau, nhóm tập trung viết báo cáo trước): Q5 bỏ fine-tune → so n/s/m theo imgsz; hàng Web ở mục B bỏ "preset"; hạn nộp 12/12 → 20/12.
 - [ ] Quay clip kiểm thử trong tuần 07–13/12 (đã có 1 nhóm đồng ý); lập bảng clip: mã kịch bản, nguồn, người quay, người đồng ý (`data/measurements/MANIFEST.md`).
 
