@@ -1,24 +1,35 @@
-% Trang bìa (theo bản draft). Thông tin lấy từ preamble/facts.tex.
+% Trang bìa. Thông tin lấy từ preamble/facts.tex; màu (bkblue) khai báo trong preamble/layout.tex.
 \begin{titlepage}
-  \centering
-  \singlespacing
-  {\bfseries\large ĐẠI HỌC QUỐC GIA TP. HỒ CHÍ MINH\par}
-  {\bfseries\large TRƯỜNG ĐẠI HỌC BÁCH KHOA\par}
-  {\bfseries\large KHOA KHOA HỌC ỨNG DỤNG\par}
-  \vspace{1.2cm}
-  \includegraphics[width=3.6cm]{figures/src/branding/logo-bk.png}\par
-  \vspace{1.6cm}
-  {\bfseries\Large BÁO CÁO HỌC PHẦN\par}
-  \vspace{0.3cm}
-  {\bfseries\Large \MakeUppercase{\CourseName}\ \CourseCode\par}
-  \vspace{1.6cm}
-  {\bfseries\large ĐỀ TÀI:\par}
-  \vspace{0.3cm}
-  {\bfseries\LARGE \MakeUppercase{\ReportTitle}\par}
-  \vfill
-  {\large\bfseries Giảng viên hướng dẫn:} {\large \Advisor}\par
+  \thispagestyle{empty}
+  % Khung viền đôi (nét to ngoài, nét nhỏ trong)
+  \begin{tikzpicture}[remember picture,overlay]
+    \draw[line width=2.2pt,bkblue] ($(current page.north west)+(2.2cm,-1.6cm)$) rectangle ($(current page.south east)+(-1.6cm,1.6cm)$);
+    \draw[line width=0.6pt,bkblue] ($(current page.north west)+(2.35cm,-1.75cm)$) rectangle ($(current page.south east)+(-1.75cm,1.75cm)$);
+  \end{tikzpicture}
+  \centering\singlespacing
+  \vspace*{-0.3cm}
+  {\bfseries\color{bkblue}\large ĐẠI HỌC QUỐC GIA THÀNH PHỐ HỒ CHÍ MINH\par}
+  \vspace{1pt}
+  {\bfseries\color{bkblue}\large TRƯỜNG ĐẠI HỌC BÁCH KHOA\par}
+  \vspace{1pt}
+  {\bfseries\color{bkblue}\large KHOA KHOA HỌC ỨNG DỤNG\par}
+  \vspace{0.6cm}
+  \includegraphics[width=3cm]{figures/src/branding/logo-bk.png}\par
   \vspace{0.4cm}
+  {\color{bkblue}\rule{0.55\textwidth}{0.8pt}\par}
+  \vspace{0.9cm}
+  {\bfseries\fontsize{17}{20}\selectfont BÁO CÁO HỌC PHẦN\par}
+  \vspace{0.25cm}
+  {\fontsize{14}{17}\selectfont Học phần: \textbf{\MakeUppercase{\CourseName}} (\CourseCode)\par}
+  \vspace{1.6cm}
+  {\bfseries\large ĐỀ TÀI\par}
+  \vspace{0.35cm}
+  {\bfseries\fontsize{20}{26}\selectfont\parbox{0.82\textwidth}{\centering \MakeUppercase{\ReportTitle}}\par}
+  \vfill
+  {\large\bfseries Giảng viên hướng dẫn:} {\large \AdvisorTitle\ \Advisor}\par
+  \vspace{0.35cm}
   {\large\bfseries LỚP \ClassName\ -- NHÓM \GroupNo\ -- \Semester}\par
-  \vspace{1.4cm}
-  {\itshape Thành phố Hồ Chí Minh -- \ReportYear}\par
+  \vspace{1.6cm}
+  {\bfseries TP. Hồ Chí Minh, tháng \ReportMonth\ năm \ReportYear\par}
+  \vspace{0.3cm}
 \end{titlepage}

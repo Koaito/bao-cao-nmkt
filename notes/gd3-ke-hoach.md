@@ -5,6 +5,8 @@ File này là nguồn duy nhất cho "đang làm tới đâu" của Giai đoạn
 
 ## 1. Quy ước chung
 
+**Hình thức (lề, số chương, bìa, bảng, hình) chạy song song, xem `hinh-thuc-ke-hoach.md`; cuối mỗi bước làm thêm "thẻ hình thức" ở mục F2 của file đó.**
+
 **Mỗi mục làm theo năm việc:**
 1. Đọc mục trong draft; đối chiếu từng số liệu, tên tệp, tham số với code hoặc file đo (`camera-ai-v2`).
 2. Viết `.tex`. Mục GIỮ: sửa tối thiểu, giữ giọng văn draft. Mục VIẾT LẠI (đỏ trong docx): viết mới theo văn phong draft.

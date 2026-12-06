@@ -1,6 +1,6 @@
 % =====================================================================
 % Kiểu tiêu đề chương/mục và mục lục.
-% Chương: "CHƯƠNG I: TỔNG QUAN ĐỀ TÀI" (một dòng, in hoa, đậm, căn giữa)
+% Chương: "CHƯƠNG 1: TỔNG QUAN ĐỀ TÀI" (một dòng, in hoa, đậm, căn giữa)
 % =====================================================================
 \titleformat{\chapter}[block]
   {\centering\bfseries\fontsize{14}{17}\selectfont}
@@ -37,9 +37,9 @@
 
 \renewcommand{\cftdot}{.}
 \renewcommand{\cftdotsep}{1}
-\setlength{\cftbeforechapskip}{8pt}
-\setlength{\cftbeforesecskip}{3pt}
-\setlength{\cftbeforesubsecskip}{2pt}
+\setlength{\cftbeforechapskip}{4pt}
+\setlength{\cftbeforesecskip}{1pt}
+\setlength{\cftbeforesubsecskip}{1pt}
 
 \renewcommand{\cftchapfont}{\bfseries}
 \renewcommand{\cftchappagefont}{\bfseries}
@@ -48,11 +48,10 @@
 \renewcommand{\cftchapleader}{\bfseries\cftdotfill{\cftchapdotsep}}
 \renewcommand{\cftchapdotsep}{\cftdotsep}
 
-\renewcommand{\cftsecaftersnum}{.}
-\renewcommand{\cftsubsecaftersnum}{.}
-\setlength{\cftsecindent}{1em}
-\setlength{\cftsecnumwidth}{2.6em}
-\setlength{\cftsubsecindent}{3.6em}
+% Mục và tiểu mục: "1.1  Tên mục", "1.2.1  Tên tiểu mục" (không có dấu chấm sau số)
+\setlength{\cftsecindent}{1.5em}
+\setlength{\cftsecnumwidth}{2.8em}
+\setlength{\cftsubsecindent}{4.3em}
 \setlength{\cftsubsecnumwidth}{3.4em}
 
 \renewcommand{\cftfigpresnum}{\figurename\ }
@@ -61,8 +60,20 @@
 \renewcommand{\cfttabaftersnum}{.}
 \setlength{\cftfignumwidth}{4.6em}
 \setlength{\cfttabnumwidth}{4.6em}
+\setlength{\cftbeforefigskip}{3pt}
+\setlength{\cftbeforetabskip}{3pt}
 \setlength{\cftfigindent}{0em}
 \setlength{\cfttabindent}{0em}
 
-% Độ rộng ô số chương = độ rộng của "CHƯƠNG VIII:" (đủ cho cả "PHỤ LỤC A:")
-\AtBeginDocument{\settowidth{\cftchapnumwidth}{\bfseries CHƯƠNG VIII:\ }}
+% Không chèn khoảng trắng dọc giữa các chương trong danh sách hình/bảng
+\makeatletter
+\patchcmd{\@chapter}{\addtocontents{lof}{\protect\addvspace{10\p@}}}{}{}{}
+\patchcmd{\@chapter}{\addtocontents{lot}{\protect\addvspace{10\p@}}}{}{}{}
+\makeatother
+
+% Độ rộng ô số chương = độ rộng của nhãn dài nhất ("PHỤ LỤC C:" dài hơn "CHƯƠNG 8:")
+\newlength{\tmpwa}\newlength{\tmpwb}
+\AtBeginDocument{%
+  \settowidth{\tmpwa}{\bfseries CHƯƠNG 8:\ }%
+  \settowidth{\tmpwb}{\bfseries PHỤ LỤC C:\ }%
+  \ifdim\tmpwa>\tmpwb \setlength{\cftchapnumwidth}{\tmpwa}\else\setlength{\cftchapnumwidth}{\tmpwb}\fi}

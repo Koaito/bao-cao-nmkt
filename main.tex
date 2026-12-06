@@ -15,6 +15,7 @@
 \input{preamble/floats}
 \input{preamble/facts}
 \input{preamble/macros}
+\input{preamble/envs}
 
 \hypersetup{pdftitle={\ReportTitle}, pdfauthor={Nhóm \GroupNo -- \ClassName -- \Semester}}
 
@@ -25,11 +26,16 @@
 \pagenumbering{roman}
 \input{frontmatter/members}
 \input{frontmatter/examiner}
-\tableofcontents
+% Mục lục tới tiểu mục; các trang đầu từ Mục lục trở đi có tên trong mục lục (như bài Vật lí 1).
+\phantomsection\addcontentsline{toc}{chapter}{MỤC LỤC}
+{\singlespacing\tableofcontents}
 \clearpage
-\listoffigures
-\clearpage
-\listoftables
+\phantomsection\addcontentsline{toc}{chapter}{DANH SÁCH HÌNH ẢNH}
+\makeatletter{\let\addvspace\@gobble\listoffigures}\makeatother
+% Danh sách bảng đi liền ngay sau danh sách hình (cùng trang nếu còn chỗ)
+\setlength{\cftbeforelottitleskip}{24pt}
+\phantomsection\addcontentsline{toc}{chapter}{DANH SÁCH BẢNG BIỂU}
+\makeatletter{\let\addvspace\@gobble\let\clearpage\relax\let\cleardoublepage\relax\listoftables}\makeatother
 \clearpage
 \input{frontmatter/abbreviations}
 

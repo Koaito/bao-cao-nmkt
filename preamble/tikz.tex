@@ -1,3 +1,29 @@
 % Sơ đồ vẽ bằng TikZ (kiến trúc, luồng xử lý). Nạp riêng để dễ tắt khi cần build nhanh.
 \usepackage{tikz}
 \usetikzlibrary{positioning,arrows.meta,shapes.geometric,shapes.misc,fit,calc,backgrounds}
+
+% ---------------------------------------------------------------------
+% Kiểu sơ đồ dùng chung (màu bkblue khai báo ở layout.tex). Dùng: \node[bk module] (a) {Tên};
+% Màu chỉ để nhấn; hình vẫn đọc được khi in đen trắng nhờ khác HÌNH DẠNG và KIỂU NÉT, không chỉ khác màu.
+%   bk module   khối xử lý (hộp bo góc, nền xanh nhạt)
+%   bk store    kho dữ liệu (hình trụ), ví dụ SQLite
+%   bk ext      đối tượng ngoài hệ thống (nét đứt), ví dụ webcam, trình duyệt
+%   bk decision điều kiện rẽ nhánh (hình thoi)
+%   bk term     điểm bắt đầu/kết thúc (viên thuốc)
+%   bk flow     mũi tên luồng chính;  bk flow dash  luồng phụ/tùy chọn;  bk lbl  nhãn trên mũi tên
+% ---------------------------------------------------------------------
+\tikzset{
+  bk module/.style={draw=bkblue, thick, fill=bkblue!8, rounded corners=2pt, align=center,
+                    minimum height=8mm, inner sep=4pt, font=\small},
+  bk store/.style={cylinder, shape border rotate=90, aspect=0.25, draw=bkblue, thick, fill=black!6,
+                   align=center, minimum height=10mm, inner sep=4pt, font=\small},
+  bk ext/.style={draw=black!70, thick, dashed, fill=white, align=center,
+                 minimum height=8mm, inner sep=4pt, font=\small},
+  bk decision/.style={diamond, aspect=2.2, draw=bkblue, thick, fill=white, align=center,
+                      inner sep=1pt, font=\small},
+  bk term/.style={draw=bkblue, thick, fill=bkblue!20, rounded corners=8pt, align=center,
+                  minimum height=7mm, inner sep=4pt, font=\small},
+  bk flow/.style={-{Stealth[length=2.2mm]}, thick},
+  bk flow dash/.style={-{Stealth[length=2.2mm]}, thick, dashed},
+  bk lbl/.style={font=\footnotesize, fill=white, inner sep=1pt},
+}

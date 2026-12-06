@@ -1,0 +1,48 @@
+% =====================================================================
+% Môi trường cho nội dung có cấu trúc: định nghĩa, ví dụ, nhận xét, quyết định thiết kế,
+% thuật toán (danh sách "Bước n."), khối mã. Khai báo sẵn, chưa dùng ở chương nào (dùng từ Chương 2).
+% Nhãn: dn:  vd:  nx:  qd:  tt:  cod:  (check_refs.py nhận các tiền tố này).
+% Tham chiếu: \dnref \vdref \nxref \qdref \ttref \codref (macro ở cuối file này).
+% =====================================================================
+
+% ---- Định nghĩa, ví dụ, nhận xét, quyết định thiết kế, thuật toán: đánh số theo chương (Định nghĩa 2.1) ----
+\newtheoremstyle{bk}
+  {8pt plus 2pt minus 2pt}{8pt plus 2pt minus 2pt}   % khoảng cách trên, dưới
+  {\normalfont}{0pt}                                  % chữ thân, thụt đầu dòng
+  {\bfseries}{.}{0.5em}                               % chữ nhãn, dấu sau nhãn, khoảng cách
+  {\thmname{#1}\thmnumber{ #2}\thmnote{ {\normalfont(#3)}}}
+\theoremstyle{bk}
+\newtheorem{dinhnghia}{Định nghĩa}[chapter]
+\newtheorem{vidu}{Ví dụ}[chapter]
+\newtheorem{nhanxet}{Nhận xét}[chapter]
+\newtheorem{quyetdinh}{Quyết định thiết kế}[chapter]
+\newtheorem{thuattoan}{Thuật toán}[chapter]
+
+% Các bước của thuật toán: \begin{cacbuoc} \item ... \end{cacbuoc} -> "Bước 1.", "Bước 2."
+\newlist{cacbuoc}{enumerate}{1}
+\setlist[cacbuoc]{label=\textbf{Bước \arabic*.}, align=left, leftmargin=2.3cm, labelindent=\parindent}
+\AtBeginEnvironment{cacbuoc}{\leavevmode}   % đặt ngay sau nhãn "Thuật toán n." thì các bước xuống dòng mới
+
+% ---- Khối mã: đơn cách, khung mảnh, số dòng xám, tự xuống dòng ----
+\renewcommand{\theFancyVerbLine}{\tiny\textcolor{gray}{\arabic{FancyVerbLine}}}
+\DefineVerbatimEnvironment{khoima}{Verbatim}
+  {fontsize=\footnotesize, numbers=left, numbersep=6pt, frame=single, framerule=0.3pt,
+   breaklines=true, tabsize=4, xleftmargin=1.5em, framesep=3pt}
+\AtBeginEnvironment{khoima}{\singlespacing}
+% \khoimafile{đường-dẫn}: chèn nguyên một tệp (ví dụ bản chép config.default.yaml trong data/)
+\newcommand{\khoimafile}[1]{\begingroup\singlespacing
+  \VerbatimInput[fontsize=\footnotesize, numbers=left, numbersep=6pt, frame=single, framerule=0.3pt,
+                 breaklines=true, tabsize=4, xleftmargin=1.5em, framesep=3pt]{#1}\endgroup}
+% Chú thích khối mã, đặt TRÊN khối mã (như bảng): \codecap{cod:ch06-cau-hinh}{Tham số theo dõi}
+\newcounter{macode}[chapter]
+\renewcommand{\themacode}{\arabic{chapter}.\arabic{macode}}
+\newcommand{\codecap}[2]{\Needspace*{6\baselineskip}\par\refstepcounter{macode}\label{#1}%
+  {\centering\small\textbf{Mã nguồn \themacode.} #2\par}\vspace{4pt}}
+
+% ---- Tham chiếu ----
+\newcommand{\dnref}[1]{Định nghĩa~\ref{#1}}
+\newcommand{\vdref}[1]{Ví dụ~\ref{#1}}
+\newcommand{\nxref}[1]{Nhận xét~\ref{#1}}
+\newcommand{\qdref}[1]{Quyết định thiết kế~\ref{#1}}
+\newcommand{\ttref}[1]{Thuật toán~\ref{#1}}
+\newcommand{\codref}[1]{Mã nguồn~\ref{#1}}

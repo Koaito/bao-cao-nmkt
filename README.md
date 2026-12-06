@@ -24,7 +24,7 @@ Không có `make`: `latexmk -outdir=build main.tex`. Trên Overleaf: chọn comp
 | `figures/`, `tables/generated/` | Hình đã xuất theo chương; `generated/` do script sinh, **không sửa tay**. |
 | `data/measurements/` | Bản chụp CSV số đo + `MANIFEST.md` (nguồn, ngày, máy). |
 | `scripts/` | `gen_tables.py`, `gen_figures.py`, `check_refs.py`. |
-| `notes/` | Tài liệu làm việc, không vào báo cáo: kế hoạch từng giai đoạn (`gd3-ke-hoach.md`), tracker, `thay-doi-so-voi-draft/` (đã đổi gì so với draft, mỗi chương một file), kế hoạch hình, việc còn dở, bảng sự thật GĐ0. |
+| `notes/` | Tài liệu làm việc, không vào báo cáo: kế hoạch từng giai đoạn (`gd3-ke-hoach.md`), kế hoạch hình thức (`hinh-thuc-ke-hoach.md`), tracker, `thay-doi-so-voi-draft/` (đã đổi gì so với draft, mỗi chương một file), kế hoạch hình, việc còn dở, bảng sự thật GĐ0. |
 
 Quy ước:
 - Tên file/thư mục: chữ thường, không dấu, nối bằng gạch ngang.

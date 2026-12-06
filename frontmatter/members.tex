@@ -1,20 +1,15 @@
-% Danh sách thành viên. Điền MSSV/nhiệm vụ/vai trò thật thay cho \tbd{...}.
+% Trang Danh sách thành viên, bảng kẻ ô như bài Vật lí 1. Dữ liệu lấy từ \MembersData (preamble/facts.tex).
 \chapter*{Danh sách thành viên}
-
-\begin{table}[H]
-  \centering
-  \renewcommand{\arraystretch}{1.6}
-  \begin{tabular}{@{}C{1cm}C{2.6cm}L{4.2cm}L{3.6cm}L{2.6cm}@{}}
-    \toprule
-    \textbf{STT} & \textbf{MSSV} & \textbf{Họ và tên} & \textbf{Nhiệm vụ} & \textbf{Vai trò}\\
-    \midrule
-    1 & \tbd{MSSV} & Trần Gia Bảo        & \tbd{nhiệm vụ} & \tbd{vai trò}\\
-    2 & \tbd{MSSV} & Đào Minh Hiếu       & \tbd{nhiệm vụ} & \tbd{vai trò}\\
-    3 & 2613558    & Trần An Định        & \tbd{nhiệm vụ} & \tbd{vai trò}\\
-    4 & 2613554    & Nguyễn Phan Gia Bảo & \tbd{nhiệm vụ} & \tbd{vai trò}\\
-    5 & \tbd{MSSV} & Lê Thanh Phong      & \tbd{nhiệm vụ} & \tbd{vai trò}\\
-    6 & \tbd{MSSV} & Vũ Phan Chí Tài     & \tbd{nhiệm vụ} & \tbd{vai trò}\\
-    \bottomrule
-  \end{tabular}
-\end{table}
+\begingroup
+\centering
+\renewcommand{\arraystretch}{1.6}
+\setlength{\tabcolsep}{4pt}
+\setcounter{memrow}{0}
+\renewcommand{\member}[3]{\stepcounter{memrow}\thememrow & #1 & #2 & #3\\\hline}
+\begin{tabular}{|C{1cm}|L{4.2cm}|C{2.3cm}|L{7.0cm}|}
+  \hline
+  \textbf{STT} & \centering\textbf{Họ và tên} & \textbf{MSSV} & \centering\textbf{Nhiệm vụ}\tabularnewline\hline
+  \MembersData
+\end{tabular}
+\par\endgroup
 \clearpage

@@ -1,6 +1,7 @@
 # Việc còn dở
 
 ## Cần nhóm làm / trả lời
+- [ ] **Hình thức** (chi tiết ở `hinh-thuc-ke-hoach.md`, mục 4): học hàm giảng viên (`\AdvisorTitle` trong `facts.tex`); "HK261" ghi đầy đủ thế nào; trang nhận xét ghi "giám khảo" hay "giảng viên"; xem thử lề trái 3,5 cm rồi chốt.
 - [ ] **Lý do chọn YOLO11m ở imgsz 960 làm mặc định** (đổi ngày 04/12, CHANGELOG không ghi lý do): điền vào ô `\todo` trong Bảng 4.2 (mục 4.3.2).
 - [ ] **Mức ưu tiên của yêu cầu #13 (chỉnh tham số trên web) và #14 (vẽ vùng cấm, đăng ký người quen)**: draft ghi Mức 3, mình đổi thành Mức 2 vì Mức 3 sẽ chuyển sang hướng phát triển (Bước 2b). Nhóm đồng ý không?
 - [ ] Web chưa lọc log theo loại hay theo camera (chỉ có "Cần kiểm tra"/"Tất cả"; API có lọc). Báo cáo ghi đúng như web. Muốn giữ như draft thì phải thêm giao diện.

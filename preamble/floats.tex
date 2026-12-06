@@ -2,7 +2,7 @@
 % Hình, bảng và chú thích.
 % Quy ước: chú thích BẢNG ở trên bảng, chú thích HÌNH ở dưới hình.
 % =====================================================================
-\captionsetup{font=small, labelfont=bf, labelsep=period, justification=centering,
+\captionsetup{font=small, labelfont=bf, textfont=it, labelsep=period, justification=centering,
               singlelinecheck=true, skip=6pt}
 \captionsetup[table]{position=above}
 \captionsetup[figure]{position=below}
@@ -18,10 +18,19 @@
 \renewcommand{\arraystretch}{1.2}
 \AtBeginEnvironment{table}{\small\singlespacing}
 \AtBeginEnvironment{longtable}{\small\singlespacing}
-% Dòng đầu bảng in đậm, dùng kèm booktabs: \toprule \textbf{...} \midrule ... \bottomrule
+% Kiểu bảng (như bảng ký hiệu của bài Vật lí 1): booktabs thuần, không kẻ dọc, không nền màu;
+% dòng đầu in đậm: \toprule \textbf{...} \midrule ... \bottomrule. Cột ký hiệu/đơn vị/số: căn giữa (C{..}).
 \newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
 \newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
 
 % Hình: mặc định căn giữa
 \AtBeginEnvironment{figure}{\centering}
 \graphicspath{{figures/}{figures/generated/}}
+
+% ---- Ảnh chụp màn hình và nguồn hình ----
+% \shot[0.9]{ch05/web-tong-quan.png}: ảnh chụp có viền mảnh (rộng 90 % dòng; mặc định 0,9).
+\newcommand{\shot}[2][0.9]{{\setlength{\fboxsep}{0pt}\setlength{\fboxrule}{0.4pt}%
+  \fcolorbox{black!40}{white}{\includegraphics[width=#1\linewidth]{#2}}}}
+% \figsrc{...}: dòng "Nguồn:" đặt SAU \caption của hình lấy từ nơi khác (ví dụ trang hãng).
+\newcommand{\figsrc}[1]{\par\vspace{2pt}{\footnotesize\itshape Nguồn: #1\par}}
+% Hình con: dùng gói subcaption, mỗi hình con rộng 0.48\linewidth, nhãn fig:chNN-ten-a, fig:chNN-ten-b.

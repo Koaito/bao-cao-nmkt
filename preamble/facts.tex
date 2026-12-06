@@ -11,8 +11,22 @@
 \newcommand{\ClassName}{L01}
 \newcommand{\GroupNo}{4}
 \newcommand{\Semester}{HK261}
-\newcommand{\Advisor}{Thầy Mai Hữu Xuân}
+\newcommand{\AdvisorTitle}{\tbd{học hàm}}   % điền ThS. hoặc TS. (nhóm xác nhận)
+\newcommand{\Advisor}{Mai Hữu Xuân}
+\newcommand{\ReportMonth}{12}
 \newcommand{\ReportYear}{2026}
+
+% ---- Danh sách thành viên (một nơi duy nhất; trang Danh sách thành viên dùng) ----
+% \member{Họ và tên}{MSSV}{Nhiệm vụ (ghi cả vai trò nếu có)}. Chưa có thông tin thì để \tbd{...}.
+\newcommand{\MembersData}{%
+  \member{Trần Gia Bảo}{\tbd{MSSV}}{\tbd{nhiệm vụ}}
+  \member{Đào Minh Hiếu}{\tbd{MSSV}}{\tbd{nhiệm vụ}}
+  \member{Trần An Định}{2613558}{\tbd{nhiệm vụ}}
+  \member{Nguyễn Phan Gia Bảo}{2613554}{\tbd{nhiệm vụ}}
+  \member{Lê Thanh Phong}{\tbd{MSSV}}{\tbd{nhiệm vụ}}
+  \member{Vũ Phan Chí Tài}{\tbd{MSSV}}{\tbd{nhiệm vụ}}}
+\newcounter{memrow}
+\newcommand{\member}[3]{}   % định nghĩa lại tại nơi dùng (frontmatter/members.tex)
 
 % ---- Cấu hình sản phẩm (nguồn: config/config.default.yaml của sản phẩm, chốt ngày 05/12/2026) ----
 \newcommand{\YoloModel}{YOLO11m}            % detect.model
