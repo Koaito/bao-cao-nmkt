@@ -21,6 +21,12 @@
 \newcommand{\reqcn}[1]{\stepcounter{reqcn}\thereqcn\protected@edef\@currentlabel{\thereqcn}\label{#1}}
 \makeatother
 \newcommand{\reqref}[1]{yêu cầu~\ref{#1}}
+% \reqq{req:ch04-q1}{Q1}: in mã chỉ tiêu (Q1..Q5) và gắn nhãn; tham chiếu bằng \qref{req:ch04-q1} -> "chỉ tiêu Q1".
+\makeatletter
+\newcommand{\reqq}[2]{#2\protected@edef\@currentlabel{#2}\label{#1}}
+\makeatother
+\newcommand{\qref}[1]{chỉ tiêu~\ref{#1}}
+\newcommand{\Qref}[1]{Chỉ tiêu~\ref{#1}}
 
 % ---- Tên tham số/hàm/tệp trong mã (đơn cách) ----
 \newcommand{\code}[1]{\texttt{\detokenize{#1}}}   % gõ thẳng \code{lost_s}, không cần \_

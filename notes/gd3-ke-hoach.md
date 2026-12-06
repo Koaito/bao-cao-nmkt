@@ -33,7 +33,7 @@ File này là nguồn duy nhất cho "đang làm tới đâu" của Giai đoạn
 ### Bước 1. Chương 4: Khảo sát và yêu cầu (làm đầu tiên, các chương sau tham chiếu về đây)
 - [x] **1a** (lớn vì phải tra nguồn): khảo sát 3 camera và bảng so sánh. Kiểm lại thông số và giá (15/11/2026) với nguồn [8]–[15]; sửa cột "Hệ thống của nhóm" (YOLO11m; chi phí 450.000 đồng đang chờ nhóm chốt). **Xong 06/12/2026**: thông số khớp trang hãng; nhóm đã chốt: chi phí 450.000 đồng là webcam, Imou lấy 720.000, bỏ hình ba camera, không dẫn trang bán Rapoo (chi tiết ở `thay-doi-so-voi-draft/04-khao-sat-yeu-cau.md`).
 - [x] **1b** (vừa): đề xuất phương án (gộp 4.3 + 2.8, bảng lý do chọn công nghệ); yêu cầu chức năng (sửa #7, #15); yêu cầu kỹ thuật (bỏ NextJS; Python 3.12–3.14, máy demo 3.14). **Xong 06/12/2026**: bảng lý do chọn công nghệ (Bảng 4.2); 14 yêu cầu chức năng có nhãn `req:ch04-cn-...` (bỏ #15, sửa #3, #4, #6, #7, #8, #9, #11, #12, #13; #13 và #14 chuyển Mức 3 → 2); yêu cầu kỹ thuật sửa NextJS, Python, dòng Cấu hình (web không lưu vào SQLite). Còn chờ nhóm: lý do chọn YOLO11m ở 960 (`\todo` trong Bảng 4.2) và xác nhận đổi Mức (chi tiết ở `thay-doi-so-voi-draft/04-khao-sat-yeu-cau.md`).
-- [ ] **1c** (nhỏ): mục chỉ tiêu Q1–Q5 mới (Q5 = so n/s/m theo imgsz), có `\label` cho từng chỉ tiêu.
+- [x] **1c** (nhỏ; **xong 06/12/2026**: bảng chỉ tiêu và Q1–Q5 có nhãn `req:ch04-q1..q5`): mục chỉ tiêu Q1–Q5 mới (Q5 = so n/s/m theo imgsz), có `\label` cho từng chỉ tiêu.
 - Xong khi: Q1–Q5 và các yêu cầu có nhãn; bảng tự đánh số.
 
 ### Bước 2. Chương 1: Tổng quan (trừ mục "Bố cục")

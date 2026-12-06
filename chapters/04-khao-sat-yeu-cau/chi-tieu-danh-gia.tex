@@ -1,3 +1,53 @@
-\section{Chỉ tiêu đánh giá Q1-Q5}\label{sec:ch04-chi-tieu-danh-gia}
+\section{Chỉ tiêu đánh giá Q1--Q5}\label{sec:ch04-chi-tieu-danh-gia}
 
-\placeholder{Chuyển từ bản draft (Giai đoạn 3).}
+Ngoài các yêu cầu chức năng ở \secref{sec:ch04-yeu-cau-chuc-nang}, nhóm đặt năm chỉ tiêu đo, ký hiệu Q1 đến Q5, để đánh giá hệ thống bằng số đo thay vì nhận xét chung. Mục tiêu của mỗi chỉ tiêu là mục tiêu khởi điểm do nhóm tự đặt, chưa trích từ tài liệu nào; số liệu trong báo cáo chỉ lấy từ các số đo do nhóm tự đo và được trình bày ở \chapref{ch:kiem-thu-danh-gia}. \tabref{tab:ch04-chi-tieu} tóm tắt các chỉ tiêu, phần sau giải thích cách đo từng chỉ tiêu.
+
+\begingroup
+\small
+\begin{longtable}{@{}C{1.0cm}L{3.6cm}L{3.4cm}L{6.3cm}@{}}
+  \caption{Các chỉ tiêu đo của hệ thống}\label{tab:ch04-chi-tieu}\\
+  \toprule
+  \textbf{Mã} & \textbf{Chỉ tiêu} & \textbf{Mục tiêu khởi điểm} & \textbf{Cách đo}\\
+  \midrule
+  \endfirsthead
+  \toprule
+  \textbf{Mã} & \textbf{Chỉ tiêu} & \textbf{Mục tiêu khởi điểm} & \textbf{Cách đo}\\
+  \midrule
+  \endhead
+  \midrule
+  \multicolumn{4}{r}{\footnotesize\textit{(còn tiếp ở trang sau)}}\\
+  \endfoot
+  \bottomrule
+  \endlastfoot
+  \reqq{req:ch04-q1}{Q1} & FPS của toàn bộ chuỗi xử lý trên laptop demo & \QOneTarget & Ghi FPS trong \qty{5}{min} chạy liên tục, sau khi máy đã nóng\\
+  \reqq{req:ch04-q2}{Q2} & Độ trễ cảnh báo & \QTwoTarget\ (chấp nhận \ensuremath{\leq}\,\qty{5}{s}) & Từ lúc người lạ vi phạm luật đến lúc phát âm; ít nhất \num{10} lần đo\\
+  \reqq{req:ch04-q3}{Q3} & Nhận đúng người quen / nhầm người lạ thành người quen & \QThreeTarget & Chạy trên clip kiểm thử có cả người đã đăng ký và chưa đăng ký\\
+  \reqq{req:ch04-q4}{Q4} & Báo động giả & \QFourTarget & Chạy liên tục \qty{30}{min} ở kịch bản thường, đếm số báo động được người xem đánh dấu là giả\\
+  \reqq{req:ch04-q5}{Q5} & Phát hiện người: so sánh các cấu hình model và kích thước ảnh & Không đặt ngưỡng cứng & Cùng một bộ clip cố định; so model gốc cỡ n, s, m ở các kích thước ảnh đầu vào khác nhau\\
+\end{longtable}
+\endgroup
+
+\subsection{Q1: tốc độ xử lý}\label{sec:ch04-q1}
+
+\Qref{req:ch04-q1} đo số khung hình mà AI xử lý được mỗi giây, từ lúc nhận khung từ webcam đến khi có kết quả phát hiện, theo dõi và nhận diện. Chỉ tính những thời điểm camera và AI đều đang hoạt động, để thời gian nạp model hay mất tín hiệu không bị tính thành \qty{0}{FPS}. Vì FPS phụ thuộc nhiều vào trạng thái máy (nguồn điện, nhiệt độ, ứng dụng khác dùng chung GPU), nhóm đo ở hai điều kiện và ghi rõ từng điều kiện:
+\begin{itemize}
+  \item \textbf{Chuẩn:} cắm sạc, chế độ nguồn hiệu năng cao, đóng các ứng dụng khác;
+  \item \textbf{Bình thường:} máy đang mở nhiều ứng dụng như khi dùng hằng ngày.
+\end{itemize}
+Kết quả mỗi điều kiện lấy theo trung vị của FPS, không lấy giá trị cao nhất. Webcam chỉ đạt tối đa \qty{15}{FPS} ở \qty{720}{p} nên FPS của chuỗi xử lý không thể vượt mức này.
+
+\subsection{Q2: độ trễ cảnh báo}\label{sec:ch04-q2}
+
+\Qref{req:ch04-q2} là khoảng thời gian từ lúc người lạ vi phạm luật (chân chạm vùng cấm hoặc ở lại đủ \DwellSec\ giây) đến lúc hệ thống phát âm. Nhóm cần ít nhất \num{10} lần đo và chỉ tính các sự kiện có phát âm thật. Công cụ đo của sản phẩm xếp đạt khi phân vị 95 của độ trễ đạt mục tiêu \QTwoTarget, và ghi “chưa đủ dữ liệu” nếu có dưới \num{10} lần đo; mức chấp nhận \ensuremath{\leq}\,\qty{5}{s} là ngưỡng nhóm tự đặt thêm, công cụ không dùng đến. Độ trễ còn được tách theo lý do (vùng cấm, ở lại quá T) vì hai luật tính thời điểm vi phạm theo cách khác nhau. Có hai giới hạn của cách đo: thời điểm vi phạm của luật vùng cấm tính từ lúc xử lý khung nên chưa gồm độ trễ từ camera đến AI, và thời điểm phát âm là lúc gọi hàm phát nên chưa gồm độ trễ của loa.
+
+\subsection{Q3: nhận diện người quen và người lạ}\label{sec:ch04-q3}
+
+\Qref{req:ch04-q3} gồm hai tỉ lệ đi cùng nhau: tỉ lệ nhận đúng người quen (mục tiêu \ensuremath{\geq}\,\qty{85}{\percent}) và tỉ lệ nhận nhầm người lạ thành người quen (mục tiêu \ensuremath{\leq}\,\qty{2}{\percent}). Chỉ tiêu thứ hai quan trọng hơn với bài toán an ninh vì người lạ bị nhận nhầm là người quen sẽ không bao giờ bị cảnh báo. Hai tỉ lệ được đo trên bộ clip kiểm thử do nhóm quay, có cả người đã và chưa đăng ký. \todo{chốt đơn vị đếm của Q3 (theo từng ID theo dõi hay theo khung hình) khi có clip}
+
+\subsection{Q4: báo động giả}\label{sec:ch04-q4}
+
+\Qref{req:ch04-q4} là số lần hệ thống báo động nhưng thực ra không có kẻ đột nhập (ví dụ báo nhầm người quen thành người lạ), tính trên \qty{30}{min} chạy liên tục ở kịch bản thường. Chỉ báo động được người xem bấm “Giả” trên web mới được đếm là giả, nên báo động chưa được đánh giá làm kết quả chưa chắc chắn. Vì vậy nhóm ghi ba trạng thái: \emph{đạt} khi ngay cả nếu mọi báo động chưa gán nhãn đều là giả thì số báo động giả vẫn không vượt mục tiêu; \emph{không đạt} khi số báo động đã xác nhận là giả đã vượt mục tiêu; còn lại là \emph{chưa đủ dữ liệu để kết luận}. Công cụ đo của sản phẩm xét mọi khoảng \qty{30}{min} liên tiếp trong lúc chạy (cửa sổ trượt) và lấy khoảng có nhiều báo động giả nhất. Ảnh chụp của chế độ nghiêm ngặt không phải báo động nên không tính vào Q4.
+
+\subsection{Q5: so sánh các cấu hình phát hiện người}\label{sec:ch04-q5}
+
+\Qref{req:ch04-q5} không đặt ngưỡng cứng mà so sánh để chọn cấu hình. Nhóm không huấn luyện lại YOLO (chỉ dùng model gốc), nên chỉ tiêu này so các model gốc cỡ n, s, m ở nhiều kích thước ảnh đầu vào trên cùng một bộ clip cố định, theo hai mặt: tốc độ (thời gian suy luận mỗi khung) và độ chính xác phát hiện người (tỉ lệ bỏ sót và nhầm, tính theo nhãn gán tay). Phần tốc độ đã có số đo; phần độ chính xác cần clip có nhãn, nên nếu chưa kịp thì được ghi là chưa kiểm ở \secref{sec:ch07-tong-hop-chi-tieu}.

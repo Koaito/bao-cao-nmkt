@@ -25,7 +25,7 @@ Hành động: GIỮ (sửa nhẹ) · VIẾT LẠI · MỚI · GỘP · CHỜ S�
 | 04-khao-sat-yeu-cau | de-xuat-phuong-an.tex | GỘP | 4.3 + 2.8 | đã chuyển; còn nghi ngờ | Bảng 4.2 so đặc tính; số đo n/s/m dẫn sang Q5 và Chương 7, không dán số. `\todo`: lý do chọn YOLO11m@960 chưa có trong CHANGELOG/quyết định |
 | 04-khao-sat-yeu-cau | yeu-cau-chuc-nang.tex | GIỮ | 4.4 | đã đối chiếu code; còn nghi ngờ | 14 yêu cầu (bỏ #15). Đối chiếu từng dòng với code/web: sửa thêm #3, #4, #6, #8, #9, #11, #12, #13. Cột Mức: #13, #14 đổi 3 → 2 (Bước 2b phải khớp: chỉ còn Mức 1–2) |
 | 04-khao-sat-yeu-cau | yeu-cau-ky-thuat.tex | GIỮ | 4.5 | đã đối chiếu code | Bỏ NextJS; Python 3.12–3.14 (máy demo 3.14); dòng Cấu hình sửa (web không lưu vào SQLite); thêm dòng Máy xử lý; ảnh xóa sau 30 ngày, dòng sự kiện giữ |
-| 04-khao-sat-yeu-cau | chi-tieu-danh-gia.tex | MỚI | (không có) | chưa chuyển | Excel mục E; Q5 = so n/s/m theo imgsz |
+| 04-khao-sat-yeu-cau | chi-tieu-danh-gia.tex | MỚI | (không có) | đã chuyển; còn nghi ngờ (Q3 đơn vị đếm) | Excel mục E; Q5 = so n/s/m theo imgsz |
 | 05-thiet-ke | kien-truc.tex | VIẾT LẠI | 4.6 | chưa chuyển | docs/brain/luong-chay.md, thanh-phan/*; MJPEG + REST; vẽ lại sơ đồ |
 | 05-thiet-ke | quy-trinh-canh-bao.tex | VIẾT LẠI | 4.7 + 2.4.3 | chưa chuyển | Luật chỉ còn vùng cấm + ở lại quá T; nghiêm ngặt = chụp ảnh |
 | 05-thiet-ke | giao-dien-web.tex | GIỮ | 4.8 | chưa chuyển | Thêm nút Chế độ nghiêm ngặt, thẻ Người quen; ảnh chụp web thật |
